@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    源图智能 ATSU — 站点交互
    ========================================================================== */
 (function () {
@@ -406,9 +406,9 @@
     const p = productById(id) || PRODUCTS[0];
     document.title = p.name + " " + p.tagline + " — 源图智能 ATSU";
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://atsu.localhost.cc/product.html?id=" + p.id);
+    if (canonical) canonical.setAttribute("href", "https://atsu.cc/product.html?id=" + p.id);
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.setAttribute("content", "https://atsu.localhost.cc/product.html?id=" + p.id);
+    if (ogUrl) ogUrl.setAttribute("content", "https://atsu.cc/product.html?id=" + p.id);
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute("content", p.name + " " + p.tagline);
     const bcNow = document.getElementById("bcNow");

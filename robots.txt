@@ -1,4 +1,4 @@
 ﻿User-agent: *
 Allow: /
 
-Sitemap: https://atsu.localhost.cc/sitemap.xml
+Sitemap: https://atsu.cc/sitemap.xml
