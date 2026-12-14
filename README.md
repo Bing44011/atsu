@@ -1,4 +1,4 @@
-﻿# 源图智能 ATSU — 工业计算官网模板
+# 源图智能 ATSU — 工业计算官网模板
 
 一套可直接改用的静态企业官网模板：信息架构参考 [上海炫移 hip-hytech.com](http://www.hip-hytech.com/) 的工业计算产品站，产品与品牌资料来自《源图智能 产品选型手册 2026》，视觉与交互按现代工业科技风重新设计。
 
@@ -124,13 +124,15 @@ const PRODUCTS = [
 
 ### 7. 部署
 
-目标域名已按 `https://atsu.localhost.cc` 预制：`CNAME`、canonical、Open Graph、`sitemap.xml`、`robots.txt` 都已指向该域名。
+目标域名：**https://atsu.cc**（腾讯云 COS 香港，自定义域名 + 静态网站源站）。`canonical`、Open Graph、`sitemap.xml`、`robots.txt` 均已指向该域名。
 
-详细步骤见 **[DEPLOY.md](DEPLOY.md)**，包含三条路线：
+部署方式：**GitHub Actions 自动同步**（`.github/workflows/deploy-cos.yml`）。
 
-- GitHub Pages（免费，最快）
-- 腾讯云 COS 香港 + 自定义域名（企业静态站推荐）
-- 腾讯云轻量香港 + 宝塔（后续要接表单/后台）
+1. 仓库 Settings → Secrets and variables → Actions，添加 `COS_SECRET_ID`、`COS_SECRET_KEY`
+2. Actions → **Deploy to Tencent COS** → Run workflow
+3. 之后每次 push `main` 自动部署到 COS
+
+历史方案（GitHub Pages / COS 手动上传 / 轻量服务器）见 **[DEPLOY.md](DEPLOY.md)**。
 
 所有资源使用相对路径，也可直接放进主站的二级目录（如 `example.com/yuantu/`）。
 
