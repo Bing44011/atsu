@@ -8,7 +8,8 @@ const CATEGORIES = [
   { id: "com10", name: "COM Express Type 10", short: "Type 10 核心模块", desc: "84×55mm Mini 尺寸，低功耗与宽压输入" },
   { id: "sbc", name: "嵌入式单板", short: "3.5\" 单板", desc: "集成显示、网络与串口的行业单板" },
   { id: "board", name: "工业主板", short: "Micro ATX / 国产化", desc: "面向网安、视觉与边缘服务器的标准主板" },
-  { id: "system", name: "工控整机", short: "4U / 壁挂机箱", desc: "标准上架与壁挂式工业计算机整机" }
+  { id: "system", name: "工控整机", short: "4U / 壁挂机箱", desc: "标准上架与壁挂式工业计算机整机" },
+  { id: "box", name: "嵌入式 Box PC", short: "小型整机", desc: "无风扇铝合金机身，壁挂 / 导轨安装" }
 ];
 
 const PRODUCTS = [
@@ -284,172 +285,352 @@ const PRODUCTS = [
     ]
   },
   {
-    id: "s101",
-    name: "ATSU-S101",
-    cat: "com10",
-    tagline: "Intel Elkhart Lake 低功耗 Mini 核心模块",
-    desc: "84 × 55mm 标准 Mini 尺寸，板载内存与 eMMC，适合手持测试设备、医疗与移动终端。",
-    image: "assets/img/product-s101.webp",
-    badges: ["Type 10 Mini", "84 × 55 mm", "9–10W"],
-    form: "COM Express Mini Type 10",
-    size: "84 × 55 mm",
-    cpuShort: "J6412 / X6413E / X6425E",
-    memShort: "LPDDR4 / 16GB",
-    tempShort: "0 ~ 60℃",
-    featured: true,
-    highlights: [
-      "J6412 / X6413E / X6425E 三档 Elkhart Lake 平台",
+    "id": "s101",
+    "name": "ATSU-S101",
+    "cat": "com10",
+    "tagline": "Intel Elkhart Lake 低功耗 Mini 核心模块",
+    "desc": "84×55mm COM Express Mini Type 10，板载 LPDDR4 与 eMMC，适合手持设备、网关与便携式工业终端。",
+    "image": "assets/img/product-s101.webp",
+    "badges": [
+      "Type 10",
+      "84 × 55 mm",
+      "6–12W"
+    ],
+    "form": "COM Express Mini Type 10",
+    "size": "84 × 55 mm",
+    "cpuShort": "J6412 / X6413E / X6425E",
+    "memShort": "LPDDR4 / 16GB",
+    "tempShort": "0 ~ 60℃",
+    "datasheet": "assets/download/ATSU-S101-datasheet.pdf",
+    "featured": true,
+    "highlights": [
+      "J6412 / X6413E / X6425E 三档，TDP 9–12W",
       "板载 LPDDR4 3200MHz，最高 16GB",
       "板载 eMMC，最高 64GB",
       "6 × USB 2.0 + 2 × USB 3.1（10Gbps）",
-      "4 × PCIe Gen3 x1、2 × SATA 3.0、可选双千兆",
-      "84 × 55mm，宽压 12–20V 输入，适合移动设备"
+      "4 × PCIe Gen3 x1，2 × SATA 3.0",
+      "LVDS 18/24bit + DDI（HDMI/DP），84 × 55mm"
     ],
-    specs: [
+    "specs": [
       {
-        group: "处理器系统",
-        icon: "cpu",
-        rows: [
-          ["CPU", "J6412 / X6413E / X6425E"],
-          ["主频 / 超频", "2.0/2.6GHz；1.5/3.0GHz；2.0/3.0GHz"],
-          ["Core / Thread", "4C / 4T"],
-          ["Graphic", "Intel UHD Graphics 16EU"],
-          ["CPU TDP", "10W / 9W / 9W"]
+        "group": "处理器系统",
+        "icon": "cpu",
+        "rows": [
+          [
+            "CPU Type",
+            "J6412 / X6413E / X6425E"
+          ],
+          [
+            "主频 / 超频",
+            "2.0/2.6GHz / 1.5/3.0GHz / 2.0/3.0GHz"
+          ],
+          [
+            "Core / Thread",
+            "4 核 4 线程"
+          ],
+          [
+            "Graphic",
+            "Intel UHD Graphics 16EU"
+          ],
+          [
+            "CPU TDP",
+            "10W / 9W / 12W"
+          ]
         ]
       },
       {
-        group: "内存与存储",
-        icon: "chip",
-        rows: [
-          ["内存", "板载 LPDDR4 3200MHz，最高 16GB"],
-          ["存储", "板载 eMMC，最高 64GB"]
+        "group": "内存与存储",
+        "icon": "chip",
+        "rows": [
+          [
+            "内存",
+            "板载 LPDDR4 3200MHz，最高 16GB"
+          ],
+          [
+            "存储",
+            "板载 eMMC，最高 64GB"
+          ]
         ]
       },
       {
-        group: "显示",
-        icon: "monitor",
-        rows: [
-          ["LVDS", "LVDS 18/24bit（eDP 可选）"],
-          ["DDI", "HDMI + DP，4096 × 2160 @60Hz"]
+        "group": "显示",
+        "icon": "monitor",
+        "rows": [
+          [
+            "LVDS",
+            "18/24bit（eDP 可选）"
+          ],
+          [
+            "DDI",
+            "HDMI + DP，4096×2160 @60Hz"
+          ]
         ]
       },
       {
-        group: "扩展与 I/O",
-        icon: "expand",
-        rows: [
-          ["USB", "6 × USB 2.0，2 × USB 3.1（10Gbps）"],
-          ["SATA", "2 × SATA 3.0"],
-          ["PCIe", "4 × PCIe Gen3 x1"],
-          ["串口", "2 × 2-Wire UART"],
-          ["GPIO", "8-bit"],
-          ["TPM", "TPM 2.0（可选）"]
+        "group": "I/O 接口",
+        "icon": "expand",
+        "rows": [
+          [
+            "USB",
+            "6 × USB 2.0 + 2 × USB 3.1"
+          ],
+          [
+            "SATA",
+            "2 × SATA 3.0"
+          ],
+          [
+            "PCIe",
+            "4 × PCIe Gen3 x1"
+          ],
+          [
+            "串口",
+            "2 × 2-Wire UART"
+          ],
+          [
+            "GPIO",
+            "8-bit"
+          ]
         ]
       },
       {
-        group: "网络与音频",
-        icon: "network",
-        rows: [
-          ["LAN", "1 × Intel I210-AT GbE"],
-          ["Audio", "High-Definition Audio Interface"],
-          ["SMBUS / I2C / LPC", "支持"]
+        "group": "网络与音频",
+        "icon": "network",
+        "rows": [
+          [
+            "LAN",
+            "1 × Intel I210-AT GbE"
+          ],
+          [
+            "Audio",
+            "HDA"
+          ]
         ]
       },
       {
-        group: "电源与环境",
-        icon: "power",
-        rows: [
-          ["电源", "VIN 12–20V，VSB 4.75–5.25V"],
-          ["操作系统", "WIN10 / WIN11 / Linux"],
-          ["BIOS", "AMI UEFI 256Mbit"],
-          ["尺寸", "84 × 55 mm"]
+        "group": "电源与环境",
+        "icon": "power",
+        "rows": [
+          [
+            "电源",
+            "VIN 12–20V，VSB 4.75–5.25V"
+          ],
+          [
+            "操作系统",
+            "WIN10 / WIN11 / Linux"
+          ],
+          [
+            "BIOS",
+            "AMI UEFI 256Mbit"
+          ],
+          [
+            "尺寸",
+            "84 × 55 mm"
+          ]
+        ]
+      },
+      {
+        "group": "订购信息",
+        "icon": "box",
+        "rows": [
+          [
+            "ATSU-S101-00-S08-A064",
+            "J6412 / 8G / 64G"
+          ],
+          [
+            "ATSU-S101-01-S08-A064",
+            "X6413E / 8G / 64G"
+          ],
+          [
+            "ATSU-S101-02-S08-A064",
+            "X6425E / 8G / 64G"
+          ]
         ]
       }
     ]
   },
   {
-    id: "s102",
-    name: "ATSU-S102",
-    cat: "com10",
-    tagline: "Intel Alder Lake-N Mini 核心模块",
-    desc: "在 84 × 55mm 尺寸上引入 Alder Lake-N 与 2.5G 网络，为下一代低功耗终端提供更长生命周期。",
-    image: "assets/img/product-s102.webp",
-    badges: ["Type 10 Mini", "84 × 55 mm", "2.5G LAN"],
-    form: "COM Express Mini Type 10",
-    size: "84 × 55 mm",
-    cpuShort: "N50 ~ X7211RE",
-    memShort: "LPDDR5 / 16GB",
-    tempShort: "0 ~ 60℃",
-    isNew: true,
-    highlights: [
-      "8 款 Alder Lake-N / Amston Lake 处理器可选",
-      "板载 LPDDR5 16GB，4000MT/s",
-      "板载 eMMC，最高 64GB",
-      "2.5G / 1000M / 100M 自适应网口",
-      "2 × USB 3.1、8 × USB 2.0、2 × SATA Gen3",
-      "84 × 55mm，支持 -40~85℃ 扩展温度"
+    "id": "s102",
+    "name": "ATSU-S102",
+    "cat": "com10",
+    "tagline": "Intel Alder Lake-N / Amston Lake Mini 核心模块",
+    "desc": "84×55mm Type 10，板载 LPDDR5 与 eMMC，覆盖 N50 到 i3-N305 及 X7000RE 系列，适合网关与紧凑型终端。",
+    "image": "assets/img/product-s102.webp",
+    "badges": [
+      "Type 10",
+      "84 × 55 mm",
+      "6–15W"
     ],
-    specs: [
+    "form": "COM Express Mini Type 10",
+    "size": "84 × 55 mm",
+    "cpuShort": "N50 ~ i3-N305 / X7000RE",
+    "memShort": "LPDDR5 / 16GB",
+    "tempShort": "0 ~ 60℃",
+    "datasheet": "assets/download/ATSU-S102-datasheet.pdf",
+    "highlights": [
+      "N50 / N97 / N200 / i3-N305 / X7425E 等 8 款处理器",
+      "板载 LPDDR5 4000MT/s，最高 16GB",
+      "板载 eMMC，最高 64GB",
+      "2 × USB 3.1 + 8 × USB 2.0，2 × SATA Gen3",
+      "默认 4 × PCIe Gen3 x1，可选 x4 / x2 组合",
+      "LVDS / eDP + DDI（HDMI/DP），84 × 55mm"
+    ],
+    "specs": [
       {
-        group: "处理器系统",
-        icon: "cpu",
-        rows: [
-          ["CPU Type", "N50 / N97 / N200 / i3-N305 / X7425E / X7835RE / X7433RE / X7211RE"],
-          ["主频", "1.0 ~ 3.4GHz"],
-          ["核心数", "2 / 4 / 8"],
-          ["LLC", "6MB"],
-          ["CPU TDP", "6 ~ 15W"]
+        "group": "处理器系统",
+        "icon": "cpu",
+        "rows": [
+          [
+            "CPU Type",
+            "N50 / N97 / N200 / i3-N305 / X7425E / X7835RE / X7433RE / X7211RE"
+          ],
+          [
+            "核心数",
+            "2 / 4 / 4 / 8 / 4 / 8 / 4 / 2"
+          ],
+          [
+            "CPU TDP",
+            "6W / 12W / 6W / 9–15W / 12W / 12W / 9W / 6W"
+          ],
+          [
+            "LLC",
+            "6MB"
+          ]
         ]
       },
       {
-        group: "内存与存储",
-        icon: "chip",
-        rows: [
-          ["内存", "板载 LPDDR5，最高 16GB，4000MT/s"],
-          ["存储", "板载 eMMC，最高 64GB"]
+        "group": "内存与存储",
+        "icon": "chip",
+        "rows": [
+          [
+            "内存",
+            "板载 LPDDR5 4000MT/s，最高 16GB"
+          ],
+          [
+            "存储",
+            "板载 eMMC，最高 64GB"
+          ]
         ]
       },
       {
-        group: "显示",
-        icon: "monitor",
-        rows: [
-          ["LVDS", "1366 × 768 @60Hz"],
-          ["eDP", "1920 × 1080 @60Hz（最高 4096 × 2304）"],
-          ["DDI", "1 路 DDI 支持 HDMI / DP"],
-          ["HDMI", "2.0b，4096 × 2034 @60Hz"],
-          ["DP", "1.4，4096 × 2034 @60Hz"],
-          ["显示数量", "最多 2 路同时显示"]
+        "group": "显示",
+        "icon": "monitor",
+        "rows": [
+          [
+            "LVDS / eDP",
+            "1366×768 @60Hz / eDP 最高 4096×2304"
+          ],
+          [
+            "DDI",
+            "HDMI 2.0b / DP 1.4，4096×2034 @60Hz"
+          ],
+          [
+            "显示数量",
+            "最多 2 路同时显示"
+          ]
         ]
       },
       {
-        group: "扩展与 I/O",
-        icon: "expand",
-        rows: [
-          ["USB", "2 × USB 3.1，8 × USB 2.0"],
-          ["SATA", "2 × SATA Gen3（6Gb/s，与 PCIe x4 复用）"],
-          ["PCIe", "默认 4 × PCIe Gen3 x1；可选 1 × x4 / 2 × x2"],
-          ["GPIO", "8-bit"],
-          ["UART", "2 ports"]
+        "group": "I/O 接口",
+        "icon": "expand",
+        "rows": [
+          [
+            "USB",
+            "2 × USB 3.1 + 8 × USB 2.0"
+          ],
+          [
+            "SATA",
+            "2 × SATA Gen3（与 PCIe x4 复用）"
+          ],
+          [
+            "PCIe",
+            "默认 4 × Gen3 x1；可选 1 × x4 / 2 × x2"
+          ],
+          [
+            "UART",
+            "2 路"
+          ],
+          [
+            "GPIO",
+            "8-bit"
+          ]
         ]
       },
       {
-        group: "网络与音频",
-        icon: "network",
-        rows: [
-          ["LAN", "1 路 2.5G / 1000M / 100M 网口"],
-          ["Audio", "High-Definition Audio Interface"],
-          ["SW API", "I2C、GPIO、SMBUS"]
+        "group": "网络与音频",
+        "icon": "network",
+        "rows": [
+          [
+            "LAN",
+            "1 路 2.5G / 1000M / 100M / 10M"
+          ]
         ]
       },
       {
-        group: "电源与环境",
-        icon: "power",
-        rows: [
-          ["电源", "AT/ATX，VIN 4.75–20V，5VSB（仅 ATX）"],
-          ["工作温度", "0 ~ 60℃（扩展 -40 ~ 85℃）"],
-          ["存储温度", "-40 ~ 85℃"],
-          ["操作系统", "WIN10 / WIN11"],
-          ["BIOS", "AMI UEFI 256Mbit"],
-          ["尺寸", "84 × 55 mm"]
+        "group": "电源与环境",
+        "icon": "power",
+        "rows": [
+          [
+            "电源",
+            "VIN 4.75–20V，5VSB（仅 ATX）"
+          ],
+          [
+            "工作温度",
+            "0 ~ 60℃（扩展 -40 ~ 85℃）"
+          ],
+          [
+            "存储温度",
+            "-40 ~ 85℃"
+          ],
+          [
+            "操作系统",
+            "WIN10 / WIN11"
+          ],
+          [
+            "BIOS",
+            "AMI UEFI 256Mbit"
+          ],
+          [
+            "尺寸",
+            "84 × 55 mm"
+          ]
+        ]
+      },
+      {
+        "group": "订购信息",
+        "icon": "box",
+        "rows": [
+          [
+            "ATSU-S102-01",
+            "N50"
+          ],
+          [
+            "ATSU-S102-02",
+            "N97"
+          ],
+          [
+            "ATSU-S102-03",
+            "N200"
+          ],
+          [
+            "ATSU-S102-04",
+            "i3-N305"
+          ],
+          [
+            "ATSU-S102-05",
+            "X7425E"
+          ],
+          [
+            "ATSU-S102-06",
+            "X7835RE"
+          ],
+          [
+            "ATSU-S102-07",
+            "X7433RE"
+          ],
+          [
+            "ATSU-S102-08",
+            "X7211RE"
+          ]
         ]
       }
     ]
@@ -537,252 +718,1051 @@ const PRODUCTS = [
     ]
   },
   {
-    id: "b201",
-    name: "ATSU-B201",
-    cat: "sbc",
-    tagline: "3.5 英寸边缘控制单板（X7425E / N97 / X7211E）",
-    desc: "集成 UPS、双/五网口与 6 路串口的 3.5 英寸单板，面向边缘控制、收银与自助终端。",
-    image: "assets/img/product-b201.webp",
-    badges: ["3.5\" SBC", "146 × 102 mm", "UPS"],
-    form: "3.5 英寸嵌入式单板",
-    size: "146 × 102 mm",
-    cpuShort: "X7425E / N97 / X7211E",
-    memShort: "DDR5 / 16GB",
-    tempShort: "-20 ~ 60℃",
-    featured: true,
-    highlights: [
-      "Intel X7425E / N97 / X7211E，TDP 6–12W",
-      "1 × SO-DIMM DDR5 / DDR4，最高 16GB",
-      "2 或 5 × Intel I210 千兆网口，6 × RS232/RS485",
-      "HDMI + DP + VGA + LVDS 四选三显示",
-      "内置 UPS（10 秒备电），9–36V 宽压输入",
-      "146 × 102mm，-20~60℃ 工作温度"
+    "id": "b201",
+    "name": "ATSU-B201",
+    "cat": "sbc",
+    "tagline": "Intel X7425E 3.5 英寸嵌入式单板",
+    "desc": "146×102mm 3.5 英寸单板，X7425E + DDR5，双网口与 6 路串口，适合自助终端、视觉与边缘控制。",
+    "image": "assets/img/product-b201.webp",
+    "badges": [
+      "3.5\"",
+      "146 × 102 mm",
+      "12W"
     ],
-    specs: [
+    "form": "3.5 英寸嵌入式单板",
+    "size": "146 × 102 mm",
+    "cpuShort": "Intel X7425E",
+    "memShort": "DDR5 / 16GB",
+    "tempShort": "-20 ~ 60℃",
+    "datasheet": "assets/download/ATSU-B201-B202-datasheet.pdf",
+    "highlights": [
+      "Intel X7425E，4 核 4 线程，1.5–3.4GHz，TDP 12W",
+      "1 × DDR5 4800 SO-DIMM，最高 16GB",
+      "2 × Intel I210 GbE，支持网络唤醒",
+      "6 × RS232（可选 3×RS232+3×RS485，隔离可选）",
+      "HDMI 2.0 / DP 1.4 / VGA / LVDS 四选三",
+      "9–36V 宽压，UPS 10 秒备电可选，146×102mm"
+    ],
+    "specs": [
       {
-        group: "处理器系统",
-        icon: "cpu",
-        rows: [
-          ["CPU", "Intel X7425E / N97 / X7211E"],
-          ["内核数", "4C/4T / 4C/4T / 2C/2T"],
-          ["频率", "1.5–3.4GHz / 2.0–3.6GHz / 1.0–3.2GHz"],
-          ["TDP", "12W / 12W / 6W"],
-          ["Graphic", "Intel UHD Graphics for 12th Gen"]
+        "group": "处理器系统",
+        "icon": "cpu",
+        "rows": [
+          [
+            "CPU",
+            "Intel X7425E"
+          ],
+          [
+            "内核",
+            "4 核 4 线程"
+          ],
+          [
+            "频率",
+            "1.5–3.4GHz"
+          ],
+          [
+            "TDP",
+            "12W"
+          ]
         ]
       },
       {
-        group: "内存",
-        icon: "chip",
-        rows: [
-          ["速率", "DDR5 4800MHz / DDR4 3200MHz"],
-          ["插槽", "1 × SO-DIMM"],
-          ["最大容量", "16GB"]
+        "group": "内存与存储",
+        "icon": "chip",
+        "rows": [
+          [
+            "内存",
+            "1 × DDR5 4800 SO-DIMM，最高 16GB"
+          ],
+          [
+            "M.2",
+            "1 × M.2 2242 SATA（PCIe x1/x4 BOM 可选）"
+          ],
+          [
+            "SATA",
+            "1 × SATA 7pin"
+          ]
         ]
       },
       {
-        group: "显示",
-        icon: "monitor",
-        rows: [
-          ["HDMI", "2.0，最高 4K @60Hz"],
-          ["DP", "1.4a，最高 4K @60Hz"],
-          ["VGA", "2048 × 1536 @75Hz"],
-          ["LVDS", "24-bit 双通道，1920 × 1080 @120Hz（eDP 可选）"],
-          ["三显", "HDMI + DP + VGA + LVDS 四选三"]
+        "group": "显示",
+        "icon": "monitor",
+        "rows": [
+          [
+            "HDMI",
+            "2.0，最高 4K @60Hz"
+          ],
+          [
+            "DP",
+            "1.4a，最高 4K @60Hz"
+          ],
+          [
+            "VGA",
+            "最高 2048×1536 @75Hz"
+          ],
+          [
+            "LVDS",
+            "24-bit 双通道，最高 1920×1080 @120Hz（eDP 可选）"
+          ],
+          [
+            "显示数量",
+            "四选三"
+          ]
         ]
       },
       {
-        group: "网络与存储",
-        icon: "network",
-        rows: [
-          ["LAN", "2 / 5 × RJ45 Intel I210-AT GbE，支持网络唤醒"],
-          ["M.2", "1 × M.2 2242 SATA（PCIe 3.0 x1/x4 可选）"],
-          ["SATA", "1 × SATA 7pin"]
+        "group": "I/O 接口",
+        "icon": "expand",
+        "rows": [
+          [
+            "USB",
+            "2 × USB 3.2 + 2 × USB 2.0 + 2 × USB 2.0（排针）"
+          ],
+          [
+            "串口",
+            "6 × RS232 或 3 × RS232 + 3 × RS485"
+          ],
+          [
+            "GPIO",
+            "8-bit DIO（4 GPI + 4 GPO）"
+          ],
+          [
+            "扩展",
+            "M.2 2230 WiFi、M.2 3052 5G"
+          ]
         ]
       },
       {
-        group: "I/O 与扩展",
-        icon: "expand",
-        rows: [
-          ["USB", "2 × USB 3.2 Type-A + 2 × USB 2.0 Type-A + 2 × USB 2.0（pin header）"],
-          ["串口", "6 × RS232 或 3 × RS232 + 3 × RS485（可选隔离）"],
-          ["GPIO", "8-bit 可编程 DIO"],
-          ["M.2 2230", "Wi-Fi（默认 USB2.0，预留 PCIe x1）"],
-          ["M.2 3052", "5G（默认 USB2.0，预留 PCIe x1）"]
+        "group": "网络与音频",
+        "icon": "network",
+        "rows": [
+          [
+            "LAN",
+            "2 × RJ45 Intel I210-AT GbE"
+          ],
+          [
+            "Audio",
+            "Line out + MIC（排针）"
+          ]
         ]
       },
       {
-        group: "电源与环境",
-        icon: "power",
-        rows: [
-          ["输入电压", "9–36V"],
-          ["电源适配", "60W 选配"],
-          ["UPS", "10 秒（DCIN 12–36V，选配）"],
-          ["功耗", "12W 典型 / 26.5W 最大"],
-          ["工作温度", "-20 ~ 60℃"],
-          ["存储温度", "-40 ~ 85℃"],
-          ["尺寸", "146 × 102 mm"]
+        "group": "电源与环境",
+        "icon": "power",
+        "rows": [
+          [
+            "电源",
+            "9–36V，AT/ATX"
+          ],
+          [
+            "UPS",
+            "10 秒（12–36V），选配"
+          ],
+          [
+            "工作温度",
+            "-20 ~ 60℃"
+          ],
+          [
+            "存储温度",
+            "-40 ~ 85℃"
+          ],
+          [
+            "认证",
+            "CE / FCC，ESD 4 级、浪涌 4 级、雷击 4 级"
+          ],
+          [
+            "操作系统",
+            "Ubuntu 20.04+ / WIN10 / WIN11"
+          ],
+          [
+            "尺寸",
+            "146 × 102 mm"
+          ]
+        ]
+      },
+      {
+        "group": "订购信息",
+        "icon": "box",
+        "rows": [
+          [
+            "ATSU-B201",
+            "X7425E / DDR5 / 2 × LAN"
+          ]
         ]
       }
     ]
   },
   {
-    id: "b202",
-    name: "ATSU-B202",
-    cat: "sbc",
-    tagline: "3.5 英寸边缘控制单板（Intel N97）",
-    desc: "N97 平台的 3.5 英寸单板，标配 5 网口与 6 串口，适合网关、零售与工业边缘节点。",
-    image: "assets/img/product-b202.webp",
-    badges: ["3.5\" SBC", "N97", "5 × LAN"],
-    form: "3.5 英寸嵌入式单板",
-    size: "146 × 102 mm",
-    cpuShort: "Intel N97",
-    memShort: "DDR4 / 16GB",
-    tempShort: "-20 ~ 60℃",
-    highlights: [
-      "Intel N97，4 核 4 线程，TDP 12W",
-      "1 × SO-DIMM DDR4 3200MHz，最高 16GB",
-      "5 × Intel I210 千兆网口，6 × RS232/RS485",
-      "HDMI + DP + VGA + LVDS 四选三显示",
-      "M.2 2242 存储 + SATA，支持 5G / Wi-Fi 扩展",
-      "9–36V 宽压输入，内置 UPS 选配"
+    "id": "b202",
+    "name": "ATSU-B202",
+    "cat": "sbc",
+    "tagline": "Intel N97 3.5 英寸嵌入式单板",
+    "desc": "146×102mm 3.5 英寸单板，N97 + DDR4，5 网口与 6 路串口，适合零售、网关与多网口边缘设备。",
+    "image": "assets/img/product-b202.webp",
+    "badges": [
+      "3.5\"",
+      "146 × 102 mm",
+      "5 × LAN"
     ],
-    specs: [
+    "form": "3.5 英寸嵌入式单板",
+    "size": "146 × 102 mm",
+    "cpuShort": "Intel N97",
+    "memShort": "DDR4 / 16GB",
+    "tempShort": "-20 ~ 60℃",
+    "datasheet": "assets/download/ATSU-B201-B202-datasheet.pdf",
+    "highlights": [
+      "Intel N97，4 核 4 线程，2.0–3.6GHz，TDP 12W",
+      "1 × DDR4 3200 SO-DIMM，最高 16GB",
+      "5 × Intel I210 GbE，支持网络唤醒",
+      "6 × RS232（可选 3×RS232+3×RS485，隔离可选）",
+      "HDMI 2.0 / DP 1.4 / VGA / LVDS 四选三",
+      "9–36V 宽压，UPS 10 秒备电可选，146×102mm"
+    ],
+    "specs": [
       {
-        group: "处理器系统",
-        icon: "cpu",
-        rows: [
-          ["CPU", "Intel N97"],
-          ["内核数", "4C / 4T"],
-          ["频率", "2.0–3.6GHz"],
-          ["TDP", "12W"],
-          ["Graphic", "Intel UHD Graphics for 12th Gen"]
+        "group": "处理器系统",
+        "icon": "cpu",
+        "rows": [
+          [
+            "CPU",
+            "Intel N97（X7211E 可选）"
+          ],
+          [
+            "内核",
+            "4 核 4 线程（X7211E 2 核 4 线程）"
+          ],
+          [
+            "频率",
+            "2.0–3.6GHz（X7211E 1.0–3.2GHz）"
+          ],
+          [
+            "TDP",
+            "12W（X7211E 6W）"
+          ]
         ]
       },
       {
-        group: "内存与显示",
-        icon: "chip",
-        rows: [
-          ["内存", "1 × SO-DIMM DDR4 3200MHz，最高 16GB"],
-          ["HDMI / DP", "最高 4K @60Hz"],
-          ["VGA", "2048 × 1536 @75Hz"],
-          ["LVDS", "24-bit 双通道，1920 × 1080 @120Hz（eDP 可选）"]
+        "group": "内存与存储",
+        "icon": "chip",
+        "rows": [
+          [
+            "内存",
+            "1 × DDR4 3200 SO-DIMM，最高 16GB"
+          ],
+          [
+            "M.2",
+            "1 × M.2 2242 SATA（PCIe x1/x4 BOM 可选）"
+          ],
+          [
+            "SATA",
+            "1 × SATA 7pin"
+          ]
         ]
       },
       {
-        group: "网络与存储",
-        icon: "network",
-        rows: [
-          ["LAN", "5 × RJ45 Intel I210-AT GbE，支持网络唤醒"],
-          ["M.2", "1 × M.2 2242 SATA（PCIe 3.0 x1/x4 可选）"],
-          ["SATA", "1 × SATA 7pin"]
+        "group": "显示",
+        "icon": "monitor",
+        "rows": [
+          [
+            "HDMI",
+            "2.0，最高 4K @60Hz"
+          ],
+          [
+            "DP",
+            "1.4a，最高 4K @60Hz"
+          ],
+          [
+            "VGA",
+            "最高 2048×1536 @75Hz"
+          ],
+          [
+            "LVDS",
+            "24-bit 双通道，最高 1920×1080 @120Hz（eDP 可选）"
+          ],
+          [
+            "显示数量",
+            "四选三"
+          ]
         ]
       },
       {
-        group: "I/O 与扩展",
-        icon: "expand",
-        rows: [
-          ["USB", "2 × USB 3.2 Type-A + 2 × USB 2.0 Type-A + 2 × USB 2.0（pin header）"],
-          ["串口", "6 × RS232 或 3 × RS232 + 3 × RS485（可选隔离）"],
-          ["GPIO", "8-bit 可编程 DIO"],
-          ["M.2 2230 / 3052", "Wi-Fi / 5G 扩展"]
+        "group": "I/O 接口",
+        "icon": "expand",
+        "rows": [
+          [
+            "USB",
+            "2 × USB 3.2 + 2 × USB 2.0 + 2 × USB 2.0（排针）"
+          ],
+          [
+            "串口",
+            "6 × RS232 或 3 × RS232 + 3 × RS485"
+          ],
+          [
+            "GPIO",
+            "8-bit DIO（4 GPI + 4 GPO）"
+          ],
+          [
+            "扩展",
+            "M.2 2230 WiFi、M.2 3052 5G"
+          ]
         ]
       },
       {
-        group: "电源与环境",
-        icon: "power",
-        rows: [
-          ["输入电压", "9–36V"],
-          ["功耗", "12W 典型 / 26.5W 最大"],
-          ["工作温度", "-20 ~ 60℃"],
-          ["存储温度", "-40 ~ 85℃"],
-          ["尺寸", "146 × 102 mm"]
+        "group": "网络与音频",
+        "icon": "network",
+        "rows": [
+          [
+            "LAN",
+            "5 × RJ45 Intel I210-AT GbE"
+          ],
+          [
+            "Audio",
+            "Line out + MIC（排针）"
+          ]
+        ]
+      },
+      {
+        "group": "电源与环境",
+        "icon": "power",
+        "rows": [
+          [
+            "电源",
+            "9–36V，AT/ATX"
+          ],
+          [
+            "UPS",
+            "10 秒（12–36V），选配"
+          ],
+          [
+            "工作温度",
+            "-20 ~ 60℃"
+          ],
+          [
+            "存储温度",
+            "-40 ~ 85℃"
+          ],
+          [
+            "认证",
+            "CE / FCC，ESD 4 级、浪涌 4 级、雷击 4 级"
+          ],
+          [
+            "操作系统",
+            "Ubuntu 20.04+ / WIN10 / WIN11"
+          ],
+          [
+            "尺寸",
+            "146 × 102 mm"
+          ]
+        ]
+      },
+      {
+        "group": "订购信息",
+        "icon": "box",
+        "rows": [
+          [
+            "ATSU-B202",
+            "N97 / DDR4 / 5 × LAN"
+          ],
+          [
+            "ATSU-B202-X7211E",
+            "X7211E / 6W / 可选"
+          ]
         ]
       }
     ]
   },
   {
-    id: "b501",
-    name: "ATSU-B501",
-    cat: "board",
-    tagline: "Micro ATX 国产化工业主板",
-    desc: "海光 34XX 平台 Micro ATX 主板，4 通道 DDR5 与 4 网口配置，面向网安、边缘服务器与工业视觉。",
-    image: "assets/img/product-b501.webp",
-    badges: ["Micro ATX", "240 × 240 mm", "国产化"],
-    form: "Micro ATX 工业主板",
-    size: "240 × 240 mm",
-    cpuShort: "海光 3450E / 3490",
-    memShort: "4 × DDR5 / 128GB",
-    tempShort: "0 ~ 60℃",
-    isNew: true,
-    highlights: [
-      "海光 34XX 系列，3450E 8 核 / 3490 16 核",
-      "4 × DDR5 U-DIMM，最高 128GB，支持 ECC",
-      "4 × Intel I350 千兆网口，M.2 2280 NVMe",
-      "1 × PCIe Gen4 x16、2 × PCIe 4.0 x4",
+    "id": "b501",
+    "name": "ATSU-B501",
+    "cat": "board",
+    "tagline": "海光 34XX 系列 Micro ATX 国产化主板",
+    "desc": "240×240mm Micro ATX 主板，海光 3450E / 3490，4 通道 DDR5 与 4 网口，面向网安、视觉与边缘服务器。",
+    "image": "assets/img/product-b501.webp",
+    "badges": [
+      "Micro ATX",
+      "240 × 240 mm",
+      "国产化"
+    ],
+    "form": "Micro ATX 工业主板",
+    "size": "240 × 240 mm",
+    "cpuShort": "海光 3450E / 3490",
+    "memShort": "4 × DDR5 / 128GB",
+    "tempShort": "0 ~ 60℃",
+    "datasheet": "assets/download/ATSU-B501-datasheet.pdf",
+    "featured": true,
+    "highlights": [
+      "海光 3450E（8 核）/ 3490（16 核），TDP 75W / 135W",
+      "4 × DDR5 5600 U-DIMM，ECC / Non-ECC，最高 128GB",
+      "4 × Intel I350AM4 千兆网口",
+      "1 × PCIe Gen4 x16（可拆 2 × x8）+ 2 × PCIe Gen4 x4",
       "4 × SATA 3.0，支持 RAID 0/1/5",
-      "240 × 240mm，ATX 3.1 或 12–28V DCIN 供电"
+      "240×240mm，ATX3.1 / 12–28V DCIN，双显 HDMI + VGA"
     ],
-    specs: [
+    "specs": [
       {
-        group: "处理器系统",
-        icon: "cpu",
-        rows: [
-          ["CPU", "海光 3450E / 3490"],
-          ["内核数", "8 / 16"],
-          ["频率", "3.6GHz / 2.8GHz"],
-          ["TDP", "75W / 135W"],
-          ["Graphic", "SM768，HDMI + VGA 双显"]
+        "group": "处理器系统",
+        "icon": "cpu",
+        "rows": [
+          [
+            "CPU",
+            "海光 3450E / 3490"
+          ],
+          [
+            "内核",
+            "8 / 16"
+          ],
+          [
+            "频率",
+            "3.6GHz / 2.8GHz"
+          ],
+          [
+            "TDP",
+            "75W / 135W"
+          ]
         ]
       },
       {
-        group: "内存",
-        icon: "chip",
-        rows: [
-          ["类型", "ECC / Non-ECC"],
-          ["速率", "DDR5 5600MT/s"],
-          ["插槽", "4 × DDR5 U-DIMM"],
-          ["最大容量", "4 × 32GB，最高 128GB"]
+        "group": "内存",
+        "icon": "chip",
+        "rows": [
+          [
+            "类型",
+            "ECC / Non-ECC"
+          ],
+          [
+            "速率",
+            "DDR5 5600MHz"
+          ],
+          [
+            "插槽",
+            "4 × DDR5 U-DIMM"
+          ],
+          [
+            "最大容量",
+            "128GB（4 × 32GB）"
+          ]
         ]
       },
       {
-        group: "显示",
-        icon: "monitor",
-        rows: [
-          ["HDMI", "4K @30Hz"],
-          ["VGA", "4K @30Hz"],
-          ["双显", "HDMI + VGA"]
+        "group": "显示",
+        "icon": "monitor",
+        "rows": [
+          [
+            "HDMI",
+            "4K @30Hz"
+          ],
+          [
+            "VGA",
+            "4K @30Hz"
+          ],
+          [
+            "显示数量",
+            "双独立显示"
+          ]
         ]
       },
       {
-        group: "网络与存储",
-        icon: "network",
-        rows: [
-          ["LAN", "4 × RJ45 Intel I350AM4，10/100/1000Mbps"],
-          ["M.2", "1 × M.2 2280 NVMe（PCIe x1）"],
-          ["SATA", "4 × SATA 3.0，支持 RAID 0/1/5"]
+        "group": "网络与音频",
+        "icon": "network",
+        "rows": [
+          [
+            "LAN",
+            "4 × RJ45 Intel I350AM4，10/100/1000Mbps"
+          ],
+          [
+            "Audio",
+            "Line-in / Line-out / Mic-in"
+          ]
         ]
       },
       {
-        group: "I/O 与扩展",
-        icon: "expand",
-        rows: [
-          ["USB", "4 × USB 3.0 + 1 × Audio"],
-          ["串口", "2 × RS232/RS422/RS485，DB9"],
-          ["PCIe", "1 × PCIe Gen4 x16，2 × PCIe 4.0 x4"],
-          ["Mini PCIe / M.2", "1 × Mini PCIe；M.2 2230 Wi-Fi"],
-          ["GPIO", "8-bit 可编程 DIO"]
+        "group": "存储与扩展",
+        "icon": "expand",
+        "rows": [
+          [
+            "M.2",
+            "1 × M.2 2280 NVMe（PCIe x1）"
+          ],
+          [
+            "SATA",
+            "4 × SATA 3.0，RAID 0/1/5"
+          ],
+          [
+            "PCIe",
+            "1 × PCIe x16 Gen4（2 × x8 可选）+ 2 × PCIe x4 Gen4"
+          ],
+          [
+            "Mini PCIe",
+            "1 × Full-size，带 SIM 卡槽"
+          ],
+          [
+            "USB",
+            "4 × USB 3.0 + 4 × USB 3.0 排针 + 2 × USB 2.0"
+          ],
+          [
+            "串口",
+            "2 × RS232/422/485 + 8 × RS232 排针"
+          ],
+          [
+            "GPIO",
+            "8 × GPIO 排针"
+          ]
         ]
       },
       {
-        group: "电源与环境",
-        icon: "power",
-        rows: [
-          ["输入电压", "ATX 3.1 或 12–28V DCIN（支持冗余电源）"],
-          ["上电模式", "ATX / AT"],
-          ["工作温度", "0 ~ 60℃"],
-          ["存储温度", "-40 ~ 85℃"],
-          ["操作系统", "WIN10 64bit / Ubuntu / 麒麟 / UOS"],
-          ["尺寸", "240 × 240 mm"]
+        "group": "电源与环境",
+        "icon": "power",
+        "rows": [
+          [
+            "电源",
+            "ATX3.1 或 12–28V DCIN，ATX/AT"
+          ],
+          [
+            "工作温度",
+            "0 ~ 60℃"
+          ],
+          [
+            "存储温度",
+            "-40 ~ 85℃"
+          ],
+          [
+            "操作系统",
+            "Ubuntu / 麒麟 / UOS / WIN10 64bit"
+          ],
+          [
+            "尺寸",
+            "240 × 240 mm"
+          ]
+        ]
+      },
+      {
+        "group": "订购信息",
+        "icon": "box",
+        "rows": [
+          [
+            "ATSU-B501",
+            "3450E / 3490，按项目配置"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c201",
+    "name": "ATSU-C201",
+    "cat": "box",
+    "tagline": "Intel Tiger Lake 小型无风扇 Box PC",
+    "desc": "159.6×110.9×46.9mm 铝合金无风扇整机，11 代 i3/i5/i7，4 网口与 2 路 CAN，适合视觉、机器人与边缘网关。",
+    "image": "assets/img/product-c201.webp",
+    "badges": [
+      "Box PC",
+      "4 × LAN",
+      "2 × CAN"
+    ],
+    "form": "小型无风扇 Box PC",
+    "size": "159.6 × 110.9 × 46.9 mm",
+    "cpuShort": "i3-1115G4 / i5-1135G7 / i7-1165G7",
+    "memShort": "DDR4 / 32GB",
+    "tempShort": "-20 ~ 60℃",
+    "datasheet": "assets/download/ATSU-C201-datasheet.pdf",
+    "isNew": true,
+    "highlights": [
+      "11 代 Tiger Lake i3-1115G4 / i5-1135G7 / i7-1165G7，28W",
+      "1 × DDR4 2666/3200 SO-DIMM，最高 32GB",
+      "4 × Intel I210 GbE，支持网络唤醒",
+      "2~4 × RS232/422/485 + 2 × CANBUS 2.0",
+      "HDMI + DP 双独立 4K 显示",
+      "12–24V 输入，铝合金机身，壁挂 / 导轨安装"
+    ],
+    "specs": [
+      {
+        "group": "处理器系统",
+        "icon": "cpu",
+        "rows": [
+          [
+            "CPU",
+            "i3-1115G4 / i5-1135G7 / i7-1165G7"
+          ],
+          [
+            "内核",
+            "2C/4T / 4C/8T / 4C/8T"
+          ],
+          [
+            "频率",
+            "3.0–4.1GHz / 2.4–4.2GHz / 2.8–4.7GHz"
+          ],
+          [
+            "TDP",
+            "28W"
+          ]
+        ]
+      },
+      {
+        "group": "内存与存储",
+        "icon": "chip",
+        "rows": [
+          [
+            "内存",
+            "1 × DDR4 2666/3200 SO-DIMM，最高 32GB"
+          ],
+          [
+            "M.2",
+            "1 × M.2 2242 SATA"
+          ]
+        ]
+      },
+      {
+        "group": "显示",
+        "icon": "monitor",
+        "rows": [
+          [
+            "HDMI",
+            "4096×2160 @60Hz"
+          ],
+          [
+            "DP",
+            "4096×2160 @60Hz"
+          ],
+          [
+            "显示数量",
+            "双独立显示"
+          ]
+        ]
+      },
+      {
+        "group": "I/O 接口",
+        "icon": "expand",
+        "rows": [
+          [
+            "USB",
+            "4 × USB 3.1"
+          ],
+          [
+            "串口",
+            "2~4 × RS232/422/485"
+          ],
+          [
+            "CAN",
+            "2 × CANBUS 2.0（DB9）"
+          ],
+          [
+            "GPIO",
+            "8-bit DIO"
+          ],
+          [
+            "扩展",
+            "1 × Full-size Mini PCIe + 1 × M.2 2230 WiFi"
+          ]
+        ]
+      },
+      {
+        "group": "网络",
+        "icon": "network",
+        "rows": [
+          [
+            "LAN",
+            "4 × RJ45 Intel I210-AT GbE"
+          ]
+        ]
+      },
+      {
+        "group": "电源与环境",
+        "icon": "power",
+        "rows": [
+          [
+            "电源",
+            "12–24V，AT/ATX，60W 适配器选配"
+          ],
+          [
+            "工作温度",
+            "-20 ~ 60℃"
+          ],
+          [
+            "存储温度",
+            "-40 ~ 85℃"
+          ],
+          [
+            "认证",
+            "CE / FCC"
+          ],
+          [
+            "操作系统",
+            "Ubuntu 20.04+ / WIN10 / WIN11"
+          ],
+          [
+            "尺寸",
+            "159.6 × 110.9 × 46.9 mm"
+          ],
+          [
+            "材质",
+            "铝合金，壁挂 / 导轨"
+          ]
+        ]
+      },
+      {
+        "group": "订购信息",
+        "icon": "box",
+        "rows": [
+          [
+            "ATSU-C201-01-S04A1",
+            "i3-1115G4 / 4G / 128G"
+          ],
+          [
+            "ATSU-C201-02-S08A2",
+            "i5-1135G7 / 8G / 256G"
+          ],
+          [
+            "ATSU-C201-03-S16A5",
+            "i7-1165G7 / 16G / 512G"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c202",
+    "name": "ATSU-C202",
+    "cat": "box",
+    "tagline": "Intel Alder Lake-N 小型无风扇 Box PC",
+    "desc": "172×150×60mm 铝合金无风扇整机，X7425E / N97 / X7211E，2~5 网口与 6 路串口，IO 模块可定制。",
+    "image": "assets/img/product-c202.webp",
+    "badges": [
+      "Box PC",
+      "2~5 × LAN",
+      "6 × COM"
+    ],
+    "form": "小型无风扇 Box PC",
+    "size": "172 × 150 × 60 mm",
+    "cpuShort": "X7425E / N97 / X7211E",
+    "memShort": "DDR4/DDR5 / 16GB",
+    "tempShort": "-20 ~ 60℃",
+    "datasheet": "assets/download/ATSU-C202-datasheet.pdf",
+    "isNew": true,
+    "highlights": [
+      "X7425E / N97 / X7211E，TDP 6–12W",
+      "DDR4 / DDR5 SO-DIMM 可选，最高 16GB",
+      "2~5 × Intel I210 GbE，6 路串口 IO 模块可定制",
+      "HDMI + DP + VGA 三显示，LVDS / eDP 可选",
+      "M.2 2242 + 2.5 英寸 SATA，WiFi / 5G 扩展",
+      "9–36V 宽压，UPS 可选，壁挂 / 导轨安装"
+    ],
+    "specs": [
+      {
+        "group": "处理器系统",
+        "icon": "cpu",
+        "rows": [
+          [
+            "CPU",
+            "X7425E / N97 / X7211E"
+          ],
+          [
+            "内核",
+            "4C/4T / 4C/4T / 2C/2T"
+          ],
+          [
+            "频率",
+            "1.5–3.4GHz / 2.0–3.6GHz / 1.0–3.2GHz"
+          ],
+          [
+            "TDP",
+            "12W / 12W / 6W"
+          ]
+        ]
+      },
+      {
+        "group": "内存与存储",
+        "icon": "chip",
+        "rows": [
+          [
+            "内存",
+            "1 × DDR4/DDR5 SO-DIMM，最高 16GB"
+          ],
+          [
+            "M.2",
+            "1 × M.2 2242 SATA（PCIe 可选）"
+          ],
+          [
+            "SATA",
+            "1 × 2.5 英寸 SATA 3.0，选配"
+          ]
+        ]
+      },
+      {
+        "group": "显示",
+        "icon": "monitor",
+        "rows": [
+          [
+            "HDMI",
+            "2.0，4K @60Hz"
+          ],
+          [
+            "DP",
+            "1.4a，4K @60Hz"
+          ],
+          [
+            "VGA",
+            "2048×1536 @75Hz"
+          ],
+          [
+            "LVDS",
+            "24-bit 双通道（eDP 可选）"
+          ],
+          [
+            "显示数量",
+            "三显示 HDMI + DP + VGA"
+          ]
+        ]
+      },
+      {
+        "group": "I/O 接口",
+        "icon": "expand",
+        "rows": [
+          [
+            "USB",
+            "2 × USB 3.2 + 2 × USB 2.0 + 2 × USB 2.0 排针"
+          ],
+          [
+            "串口",
+            "6 × RS232 或 3 × RS232 + 3 × RS485"
+          ],
+          [
+            "GPIO",
+            "8-bit DIO（4 GPI + 4 GPO）"
+          ],
+          [
+            "扩展",
+            "M.2 2230 WiFi、M.2 3052 5G"
+          ]
+        ]
+      },
+      {
+        "group": "网络",
+        "icon": "network",
+        "rows": [
+          [
+            "LAN",
+            "2~5 × RJ45 Intel I210-AT GbE"
+          ]
+        ]
+      },
+      {
+        "group": "电源与环境",
+        "icon": "power",
+        "rows": [
+          [
+            "电源",
+            "9–36V，AT/ATX，UPS 10 秒选配"
+          ],
+          [
+            "工作温度",
+            "-20 ~ 60℃"
+          ],
+          [
+            "存储温度",
+            "-40 ~ 85℃"
+          ],
+          [
+            "认证",
+            "CE / FCC，ESD 4 级 / EFT 4 级 / Surge 4 级"
+          ],
+          [
+            "操作系统",
+            "Ubuntu 20.04+ / WIN10 / WIN11"
+          ],
+          [
+            "尺寸",
+            "172 × 150 × 60 mm"
+          ],
+          [
+            "材质",
+            "铝合金，壁挂 / 导轨"
+          ]
+        ]
+      },
+      {
+        "group": "订购信息",
+        "icon": "box",
+        "rows": [
+          [
+            "ATSU-C202-00-SXXAX",
+            "X7425E / DDR5 / 5 LAN"
+          ],
+          [
+            "ATSU-C202-01-SXXAX",
+            "X7425E / DDR4 / 5 LAN"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c206",
+    "name": "ATSU-C206",
+    "cat": "box",
+    "tagline": "Intel Elkhart Lake 小型无风扇 Box PC",
+    "desc": "159.6×110.9×46.9mm 铝合金无风扇整机，J6412 四核，4 网口与 2 路 CAN，适合视觉、机器人与边缘采集。",
+    "image": "assets/img/product-c206.webp",
+    "badges": [
+      "Box PC",
+      "4 × LAN",
+      "2 × CAN"
+    ],
+    "form": "小型无风扇 Box PC",
+    "size": "159.6 × 110.9 × 46.9 mm",
+    "cpuShort": "Intel Celeron J6412",
+    "memShort": "DDR4 / 16GB",
+    "tempShort": "-20 ~ 60℃",
+    "datasheet": "assets/download/ATSU-C206-datasheet.pdf",
+    "isNew": true,
+    "highlights": [
+      "Intel Celeron J6412 四核 2.0–2.6GHz",
+      "1 × DDR4 2666/3200 SO-DIMM，最高 16GB",
+      "4 × Intel I210 GbE，支持网络唤醒",
+      "2~4 × RS232/422/485 + 2 × CANBUS 2.0",
+      "HDMI + DP 双独立 4K 显示",
+      "12–24V 输入，铝合金机身，壁挂 / 导轨安装"
+    ],
+    "specs": [
+      {
+        "group": "处理器系统",
+        "icon": "cpu",
+        "rows": [
+          [
+            "CPU",
+            "Intel Celeron J6412"
+          ],
+          [
+            "内核",
+            "4 核"
+          ],
+          [
+            "频率",
+            "2.0GHz，Turbo 2.6GHz"
+          ],
+          [
+            "TDP",
+            "10W"
+          ]
+        ]
+      },
+      {
+        "group": "内存与存储",
+        "icon": "chip",
+        "rows": [
+          [
+            "内存",
+            "1 × DDR4 2666/3200 SO-DIMM，最高 16GB"
+          ],
+          [
+            "M.2",
+            "1 × M.2 2242 SATA"
+          ]
+        ]
+      },
+      {
+        "group": "显示",
+        "icon": "monitor",
+        "rows": [
+          [
+            "HDMI",
+            "4096×2160 @60Hz"
+          ],
+          [
+            "DP",
+            "4096×2160 @60Hz"
+          ],
+          [
+            "显示数量",
+            "双独立显示"
+          ]
+        ]
+      },
+      {
+        "group": "I/O 接口",
+        "icon": "expand",
+        "rows": [
+          [
+            "USB",
+            "4 × USB 3.1"
+          ],
+          [
+            "串口",
+            "2~4 × RS232/422/485"
+          ],
+          [
+            "CAN",
+            "2 × CANBUS 2.0（DB9）"
+          ],
+          [
+            "GPIO",
+            "8-bit DIO"
+          ],
+          [
+            "扩展",
+            "1 × Full-size Mini PCIe + 1 × M.2 2230 WiFi"
+          ]
+        ]
+      },
+      {
+        "group": "网络",
+        "icon": "network",
+        "rows": [
+          [
+            "LAN",
+            "4 × RJ45 Intel I210-AT GbE"
+          ]
+        ]
+      },
+      {
+        "group": "电源与环境",
+        "icon": "power",
+        "rows": [
+          [
+            "电源",
+            "12–24V，AT/ATX，60W 适配器选配"
+          ],
+          [
+            "工作温度",
+            "-20 ~ 60℃"
+          ],
+          [
+            "存储温度",
+            "-40 ~ 85℃"
+          ],
+          [
+            "认证",
+            "CE / FCC"
+          ],
+          [
+            "操作系统",
+            "Ubuntu 20.04+ / WIN10 / WIN11"
+          ],
+          [
+            "尺寸",
+            "159.6 × 110.9 × 46.9 mm"
+          ],
+          [
+            "材质",
+            "铝合金，壁挂 / 导轨"
+          ]
+        ]
+      },
+      {
+        "group": "订购信息",
+        "icon": "box",
+        "rows": [
+          [
+            "ATSU-C206-00-S04A1",
+            "J6412 / 4G / 128G"
+          ],
+          [
+            "ATSU-C206-00-S08A2",
+            "J6412 / 8G / 256G"
+          ],
+          [
+            "ATSU-C206-00-S16A5",
+            "J6412 / 16G / 512G"
+          ]
         ]
       }
     ]
