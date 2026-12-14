@@ -106,7 +106,7 @@ const PRODUCTS = [
     name: "ATSU-S301",
     cat: "com6",
     tagline: "海光 34XX 系列国产化高性能核心模块",
-    desc: "面向信息安全、轨道交通与工业控制的高可靠国产化平台，支持 8~16 核海光处理器与丰富 PCIe 通道。",
+    desc: "面向信息安全、轨道交通与工业控制的高可靠国产化平台，支持 8 核 3450E 与 16 核 3490 两档海光处理器。",
     image: "assets/img/product-s301.webp",
     badges: ["Type 6", "125 × 95 mm", "国产化"],
     form: "COM Express 3.0 Type 6",
@@ -114,14 +114,15 @@ const PRODUCTS = [
     cpuShort: "海光 3450E / 3490",
     memShort: "2 × DDR5 / 64GB",
     tempShort: "0 ~ 60℃",
+    datasheet: "assets/download/ATSU-S301-datasheet.pdf",
     featured: true,
     highlights: [
-      "海光 34XX 系列处理器，3450E 为 8 核 16 线程 3.6GHz",
+      "海光 34XX 系列：3450E 8 核 16 线程 3.6GHz / 3490 16 核 32 线程 2.8GHz",
       "2 × DDR5 SO-DIMM 5200MT/s，最高支持 64GB",
-      "A/B：PCIe x8×1 / x4×2 / x2×4 / x1×8；C/D：x16、x8×2",
-      "4 × SATA 3.0，8 × USB 2.0 + 4 × USB 3.0",
-      "SM768 显示，DP + VGA / LVDS 双显方案",
-      "125 × 95mm，支持麒麟 / UOS 国产化系统"
+      "C/D：1 × PCIe x16 / 2 × PCIe x8；A/B 支持 x8 / x4 / x2 / x1 组合",
+      "4 × SATA 3.0，8 × USB 2.0 + 4 × USB 3.0，2 × 2-Wire UART",
+      "SM768 显示，DP + VGA 双显；1 × Intel I210-AT 千兆网口",
+      "12V ±5% 单电源，125 × 95mm，支持麒麟 / UOS / Windows / Ubuntu"
     ],
     specs: [
       {
@@ -130,9 +131,9 @@ const PRODUCTS = [
         rows: [
           ["CPU Type", "海光 3450E / 3490"],
           ["频率", "3.6GHz / 2.8GHz"],
-          ["Core / Thread", "8 核 16 线程（3450E）"],
+          ["Core / Thread", "8 核 16 线程 / 16 核 32 线程"],
           ["CPU TDP", "75W / 135W"],
-          ["Graphic", "SM768，DP + VGA / LVDS"]
+          ["Graphic", "SM768，DP + VGA"]
         ]
       },
       {
@@ -141,16 +142,14 @@ const PRODUCTS = [
         rows: [
           ["插槽", "2 × DDR5 SO-DIMM"],
           ["速率", "5200MT/s"],
-          ["最大容量", "64GB"],
-          ["ECC", "Non-ECC"]
+          ["最大容量", "64GB"]
         ]
       },
       {
         group: "显示",
         icon: "monitor",
         rows: [
-          ["DDI", "DP + VGA / LVDS"],
-          ["LCD", "LVDS 18/24bit"],
+          ["DDI", "DP + VGA"],
           ["显示数量", "双显"]
         ]
       },
@@ -158,11 +157,11 @@ const PRODUCTS = [
         group: "扩展与 I/O",
         icon: "expand",
         rows: [
-          ["PCIe（A/B）", "x8×1 / x4×2 / x2×4 / x1×8"],
+          ["PCIe（A/B）", "x8×1 / x4×2 / x2×4 / x1×6（带 LAN/DP+VGA）"],
           ["PCIe（C/D）", "x16×1 / x8×2"],
           ["USB", "8 × USB 2.0 + 4 × USB 3.0"],
           ["SATA", "4 × SATA 3.0"],
-          ["串口", "2 × UART"],
+          ["串口", "2 × 2-Wire UART"],
           ["GPIO / I2C", "GPIO ×8 / I2C ×2"]
         ]
       },
@@ -170,7 +169,7 @@ const PRODUCTS = [
         group: "网络与音频",
         icon: "network",
         rows: [
-          ["LAN", "1 × Intel I210-AT GbE（可选）"],
+          ["LAN", "1 × Intel I210-AT GbE"],
           ["Audio", "High-Definition Audio Interface"]
         ]
       },
@@ -178,11 +177,11 @@ const PRODUCTS = [
         group: "电源与环境",
         icon: "power",
         rows: [
-          ["电源", "AT/ATX 上电，VIN 12–20V，VSB 4.75–5.25V"],
+          ["电源", "12V ±5%"],
           ["工作温度", "0 ~ 60℃"],
           ["存储温度", "-40 ~ 80℃"],
           ["操作系统", "WIN10 64bit / Ubuntu / 麒麟 / UOS"],
-          ["BIOS", "AMI UEFI"],
+          ["BIOS", "昆仑"],
           ["尺寸", "125 × 95 mm"]
         ]
       }

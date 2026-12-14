@@ -1,180 +1,97 @@
-# 部署到 atsu.localhost.cc
+# 部署与运维（atsu.cc）
 
-目标域名：`https://atsu.localhost.cc`（localhost.cc 免费二级域名）
-站点文件：本目录全部内容，入口 `index.html`。
+当前线上：**https://atsu.cc**（腾讯云 COS 香港 + 自定义域名 + 静态网站源站）。
 
-> 当前 `atsu.localhost.cc` 还没有任何 DNS 记录，解析不到。部署的本质是：**先让站点跑在一个地址上，再把域名的 CNAME/A 记录指过去**。
+## 架构
 
-## 先选路线
+| 项 | 值 |
+| --- | --- |
+| 域名 | `atsu.cc`、`www.atsu.cc`（DNSPod 解析） |
+| CNAME | `atsu-web-1540916600.cos-website.ap-hongkong.myqcloud.com` |
+| 存储桶 | `atsu-web-1540916600`，地域 `ap-hongkong`，公有读私有写 |
+| 源站类型 | **静态网站源站（WEBSITE）**，不是默认源站 |
+| 静态网站 | 索引 `index.html`，错误 `404.html`，强制 HTTPS |
+| 证书 | `d3YwWqZf`（含 `atsu.cc` / `www.atsu.cc`，到期 2027-03-11） |
+| 代码仓库 | `github.com/Bing44011/atsu`（`main`） |
 
-| 路线 | 费用 | HTTPS | 备案 | 国内访问 | 适合 |
-| --- | --- | --- | --- | --- | --- |
-| A. GitHub Pages | 免费 | 自动 | 不需要 | 一般，偶尔慢 | 演示、作品集、临时上线 |
-| B. 腾讯云 COS（香港） | 几元/月 | 免费证书 | 不需要 | 较快 | 企业静态站，推荐 |
-| C. 腾讯云轻量（香港）+ 宝塔 | 约 ¥24/月起 | Let's Encrypt | 不需要 | 较快 | 以后要加表单/后台 |
+> 关键点：自定义域名的源站类型必须是 **静态网站源站**，CNAME 必须指向 `cos-website` 域名，否则根路径 `/` 会 403。
 
-**不要选**：腾讯云大陆地域的 CVM / COS 自定义域名。`localhost.cc` 不是你拥有的主域名，无法做 ICP 备案，大陆节点绑定自定义域名会被拦截。
+## 日常发布
 
----
+### 方式 A：GitHub Actions（推荐）
 
-## 路线 A：GitHub Pages（最快）
+1. 仓库 Settings → Secrets and variables → Actions，添加 `COS_SECRET_ID`、`COS_SECRET_KEY`
+2. push 到 `main` 自动部署；也可以 Actions → **Deploy to Tencent COS** → Run workflow 手动触发
+3. 工作流：`.github/workflows/deploy-cos.yml`，脚本：`scripts/deploy_cos.py`
 
-### 1. 建仓库并上传
+脚本会按正确路径上传全部文件、设置 `public-read`，并删除远端已不存在的旧文件。
 
-仓库建议设为 **Public**（免费版 Pages 要求公开）。
+### 方式 B：本地一键部署
 
-方式一（不装 Git）：GitHub 网页 → New repository → 名称 `atsu-web` → Create。进入仓库 → Add file → Upload files → 把 `yuantu-web` 里的**所有文件和文件夹**拖进去（注意保持 `assets/` 目录结构）→ Commit。
+在仓库上一级目录放 `.cos.env`（**不要提交**）：
 
-方式二（命令行，本目录已经 init 并 commit 过）：
-
-```bash
-cd yuantu-web
-git remote add origin https://github.com/<你的用户名>/atsu-web.git
-git branch -M main
-git push -u origin main
+```
+COS_SECRET_ID=...
+COS_SECRET_KEY=...
+COS_BUCKET=atsu-web-1540916600
+COS_REGION=ap-hongkong
 ```
 
-推送时会弹出浏览器登录，或用 Personal Access Token 作为密码。**不要**把账号密码发给任何人。
-
-### 2. 开启 Pages
-
-仓库 → Settings → Pages：
-
-- Source：`Deploy from a branch`
-- Branch：`main` / `(root)` → Save
-- 等 1–2 分钟，得到 `https://<用户名>.github.io/atsu-web/`
-
-### 3. 绑定自定义域名
-
-同一页 Custom domain 填 `atsu.localhost.cc` → Save。
-仓库根目录已放好 `CNAME` 文件（内容就是 `atsu.localhost.cc`），不要删。
-
-### 4. 在 localhost.cc 加解析
-
-到 [localhost.cc 控制台](https://localhost.cc/domains/atsu.localhost.cc) 添加记录：
-
-| 类型 | 主机记录 | 记录值 | TTL |
-| --- | --- | --- | --- |
-| CNAME | `atsu` | `<用户名>.github.io` | 600 |
-
-保存后等待 5–30 分钟，用下面命令确认：
+然后：
 
 ```powershell
-Resolve-DnsName atsu.localhost.cc
+python run_deploy.py
 ```
 
-### 5. 开 HTTPS
+### 方式 C：控制台手动上传
 
-DNS 生效后回到 Settings → Pages，等 `Enforce HTTPS` 可勾选（证书签发通常几分钟到 24 小时）。勾上后强制跳转 HTTPS。
+根目录 HTML 直接传到桶根；`assets/` 下的文件必须保持 `assets/css/...`、`assets/img/...` 的目录结构。上传后删除不再引用的旧图，避免残留。
 
-### 注意
+## 首次配置清单
 
-- GitHub Pages 明确不建议用于以商业交易为主的站点；企业展示站一般可用，但长期建议走 B/C。
-- 自定义域名建议做 GitHub 域名验证（TXT 记录 `_github-pages-challenge-<用户名>`），防止域名被他人抢占。
-- 仓库公开意味着 PDF 手册、图片都会公开；手册版权不属于你时请先移除。
-
----
-
-## 路线 B：腾讯云 COS（香港）+ 自定义域名
-
-### 1. 创建存储桶
-
-腾讯云控制台 → 对象存储 COS → 存储桶列表 → 创建存储桶：
-
-- 名称：`atsu-web-<任意数字>`（全局唯一）
-- 地域：**中国香港**
-- 访问权限：**公有读私有写**
-- 其余默认
-
-### 2. 开启静态网站
-
-桶 → 基础配置 → 静态网站 → 开启：
-
-- 索引文档：`index.html`
-- 错误文档：`404.html`（本模板已提供）
-- 强制 HTTPS：开启
-
-### 3. 上传文件
-
-桶 → 文件列表 → 上传文件/文件夹，把 `yuantu-web` 里的内容传到桶根目录（`index.html` 必须在根）。用 [COSBrowser](https://cloud.tencent.com/document/product/436/11366) 拖拽更省事。
-
-先用默认域名测试：
-`https://atsu-web-<数字>.cos.ap-hongkong.myqcloud.com/`
-
-### 4. 绑定自定义域名
-
-桶 → 域名与传输管理 → 自定义源站域名 → 添加域名 `atsu.localhost.cc`：
-
-- 证书：选“腾讯云托管证书”，先到 [SSL 证书控制台](https://console.cloud.tencent.com/ssl) 申请免费 DV 证书（DNS 验证时在 localhost.cc 加一条 TXT）
-- 或上传已有证书
-- 保存后会给出 CNAME 目标地址
-
-### 5. 回 localhost.cc 加 CNAME
-
-| 类型 | 主机记录 | 记录值 |
-| --- | --- | --- |
-| CNAME | `atsu` | COS 给出的 CNAME 目标 |
-
-等待生效，访问 `https://atsu.localhost.cc`。
-
-### 6. 可选：CDN 加速
-
-COS 默认域名在国内速度一般，可加腾讯云 CDN（加速域名 `atsu.localhost.cc`，源站选 COS）。**注意**：CDN 选“中国境内”加速需要域名备案；免费二级域名备不了，只能选“全球（不含中国大陆）”或香港节点。
-
----
-
-## 路线 C：轻量应用服务器（香港）+ 宝塔
-
-1. 购买轻量应用服务器，地域选**香港**，镜像 Ubuntu 22.04，防火墙放行 80/443。
-2. 安装宝塔面板，新建站点，域名填 `atsu.localhost.cc`。
-3. 上传 `yuantu-web` 内容到站点根目录。
-4. 宝塔 → SSL → Let's Encrypt 一键申请，开启强制 HTTPS。
-5. localhost.cc 添加 **A 记录**：`atsu` → 服务器公网 IP。
-6. 以后要接表单接口、加后台，都在这台机器上扩展。
-
----
+1. 创建香港桶，权限“公有读私有写”
+2. 基础配置 → 静态网站：索引 `index.html`、错误 `404.html`、强制 HTTPS
+3. 域名与传输管理 → 自定义源站域名 → 添加 `atsu.cc`，源站类型选 **静态网站源站**，绑定证书
+4. DNSPod 添加 CNAME：`@` 和 `www` → `atsu-web-1540916600.cos-website.ap-hongkong.myqcloud.com`
+5. 等域名状态变为“上线”，访问 `https://atsu.cc/`
 
 ## 部署后检查
 
 ```powershell
-# 解析
-Resolve-DnsName atsu.localhost.cc
-
-# HTTP 状态与跳转
-curl.exe -I https://atsu.localhost.cc/
-curl.exe -I https://atsu.localhost.cc/products.html
-curl.exe -I https://atsu.localhost.cc/assets/download/yantu-selection-2026.pdf
+curl.exe -s -o NUL -w "%{http_code}`n" https://atsu.cc/
+curl.exe -s -o NUL -w "%{http_code}`n" https://atsu.cc/products.html
+curl.exe -s -o NUL -w "%{http_code}`n" https://atsu.cc/product.html?id=s301
+curl.exe -s -o NUL -w "%{http_code}`n" https://atsu.cc/assets/download/ATSU-S301-datasheet.pdf
+curl.exe -s -o NUL -w "%{http_code}`n" https://atsu.cc/assets/css/style.css
 ```
 
-- [ ] 首页、产品、详情、关于、联系均 200
-- [ ] `https://` 正常，证书有效，HTTP 自动跳转
-- [ ] 手机端菜单、筛选、FAQ、表单可见可用
-- [ ] 图片无 404（控制台 Network）
-- [ ] `canonical` / `og:url` 已是 `https://atsu.localhost.cc/...`
-- [ ] 提交百度/必应站长平台，提交 `https://atsu.localhost.cc/sitemap.xml`
+- [ ] 首页、产品、详情、关于、方案、案例、新闻、联系均 200
+- [ ] `assets/` 下 CSS / JS / 图片 / PDF 均 200
+- [ ] 404 返回自定义 `404.html`
+- [ ] `https://www.atsu.cc` 证书正常
+- [ ] 手机端导航、筛选、FAQ、表单可用
 
-## 常见问题
+## 故障排查
 
-**Q：域名解析不生效？**
-A：先确认 localhost.cc 控制台记录已保存；`Resolve-DnsName` 无结果就是没生效。CNAME 生效通常几分钟，最长 24 小时。
+**根路径 `/` 403，其他页面正常**
+检查自定义域名源站类型是否为“静态网站源站”，CNAME 是否指向 `cos-website` 域名。改完等 5–30 分钟生效。
 
-**Q：GitHub Pages 显示 404？**
-A：确认 Pages 分支是 `main`、目录是 `/ (root)`，且 `index.html` 在仓库根目录，不是 `yuantu-web/index.html`。
+**`www` 打开提示不安全**
+给 `www.atsu.cc` 单独绑定证书（证书 SAN 已含 www），并开启强制 HTTPS。绑定后清缓存或用无痕窗口。
 
-**Q：HTTPS 打不开/证书错误？**
-A：证书签发有延迟；GitHub Pages 需等 DNS 生效后才会签发。COS 需确认证书已绑定到该域名。
+**改了文件线上没变**
+浏览器缓存：Ctrl+F5；CDN/边缘缓存：等几分钟；确认部署日志里文件已上传（对比文件大小或 ETag）。
 
-**Q：国内访问慢？**
-A：GitHub Pages 在国内不稳定；换 COS 香港 + 全球 CDN，或轻量香港。
+**API 返回 403**
+密钥被删除或权限不足。新建 COS 子账号密钥，只授予该桶读写权限，更新 `.cos.env` 或 GitHub Secrets。
 
-**Q：以后想接真实表单？**
-A：在 `assets/js/app.js` 的 `contactForm` 提交处改成 `fetch('/api/contact')`，后端可用腾讯云函数 SCF 或轻量服务器上的 PHP/Node 接口。
+## 安全
 
----
+- `.cos.env`、密钥、`run_deploy.py` 的凭据不要提交到仓库，不要发到公开渠道。
+- 子账号只给 `QcloudCOSFullAccess` 或该桶的最小权限；任务结束可删除子账号。
+- 仓库是公开的，`DEPLOY.md` 等文档只写桶名/域名，不写密钥。
 
-## 安全提醒
+## 历史方案
 
-- 不要把邮箱密码、GitHub 密码发到聊天或工单里；本次对话中的密码请立即修改。
-- GitHub 已不支持密码推送代码，请使用 **Personal Access Token**（Settings → Developer settings → Fine-grained tokens，只勾选目标仓库的 Contents 读写）或 SSH Key。
-- 开启 GitHub 两步验证（2FA），并检查 Security log 是否有异常登录。
-- 免费二级域名没有 SLA，可能被回收或限速；正式对外建议尽快换成自有域名。
+- GitHub Pages + `atsu.localhost.cc`：`localhost.cc` 域名段在国内被拦截，已放弃。
+- 大陆 COS：绑定自定义域名需要 ICP 备案，见 [DOMESTIC-DEPLOY.md](DOMESTIC-DEPLOY.md)。

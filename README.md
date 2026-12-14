@@ -10,6 +10,8 @@
 
 > 这是用于演示与二次开发的模板，不是原站的复刻，也未获得原站或品牌方的授权。正式上线前请替换为自己的品牌、图片与文案，并核对所有产品参数。
 
+当前线上：**https://atsu.cc**。部署与运维见 [DEPLOY.md](DEPLOY.md)，大陆备案迁移见 [DOMESTIC-DEPLOY.md](DOMESTIC-DEPLOY.md)。
+
 ## 本地预览
 
 任选一种方式：
@@ -35,14 +37,14 @@ yuantu-web/
 ├─ about.html              关于我们（企业介绍、品牌大事记、文化、研发制造、生态）
 ├─ solutions.html          解决方案（场景方案、COM 科普、标准对照、定制服务、流程、FAQ）
 ├─ cases.html              工程案例（4 个案例）
-├─ news.html               新闻资讯（1 篇头条 + 6 条列表）
-├─ contact.html            联系我们（双地址、微信二维码、需求表单、服务网络示意）
+├─ news.html               新闻资讯（1 篇头条 + 3 条列表）
+├─ contact.html            联系我们（双地址、微信联系卡片、需求表单、服务网络示意）
 ├─ assets/
 │  ├─ css/style.css        全站样式与设计变量（唯一 CSS 文件）
 │  ├─ js/products.js       产品数据 + 分类 + 联系方式（主要编辑入口）
 │  ├─ js/app.js            页头/页脚注入、目录渲染、交互逻辑
 │  ├─ img/                 产品与场景图片（webp / jpg / png）
-│  ├─ download/            选型手册 PDF（示例下载）
+│  ├─ download/            选型手册、ATSU-S301 规格书
 │  └─ favicon.png
 ├─ robots.txt
 └─ sitemap.xml
@@ -54,7 +56,7 @@ yuantu-web/
 
 - Logo：替换 `assets/img/logo-atsu-blue.png`（浅色页头）与 `assets/img/logo-atsu-white.png`（深色页头/页脚），建议透明 PNG，高度 ≥ 48px。
 - 品牌名与导航：`assets/js/app.js` 顶部的 `buildHeader()` / `buildFooter()`，以及 `NAV` 数组。
-- 页脚版权、ICP 备案号：`buildFooter()` 中的 `footer-bottom`（当前为占位号 `苏ICP12345678`，请替换为真实备案号）。
+- 页脚版权与备案号：`buildFooter()` 中的 `footer-bottom`。当前香港站未放 ICP 号；迁回大陆后在此加入真实备案号。
 
 ### 2. 改产品（最常用）
 
@@ -75,6 +77,7 @@ const PRODUCTS = [
     cpuShort: "Intel Core i5-1340P",
     memShort: "2 × DDR5 / 64GB",
     tempShort: "0 ~ 60℃",
+    datasheet: "assets/download/ATSU-S301-datasheet.pdf", // 可选：详情页显示“下载规格书”
     highlights: ["亮点 1", "亮点 2"],
     specs: [
       { group: "处理器系统", icon: "cpu", rows: [["CPU", "i5-1340P"], ["TDP", "28W"]] }
@@ -118,6 +121,8 @@ const PRODUCTS = [
 | `case-b501.jpg` | 案例：B501 / 网络安全 | 1400 × 1000 |
 | `product-*.webp` | 产品图 | 1000 × 750 |
 
+产品规格书放在 `assets/download/`，在产品对象的 `datasheet` 字段填写路径，详情页会自动显示“下载规格书”按钮。
+
 ### 6. 表单
 
 当前表单不依赖后端：校验通过后调用 `mailto:` 打开本机邮件客户端。接入真实后端时，替换 `app.js` 中 `contactForm` 的 `submit` 处理即可（保留校验与 toast）。
@@ -144,7 +149,7 @@ const PRODUCTS = [
 - 旗舰平台 Tab 切换（S201 / S301 / S101）
 - 产品中心：分类筛选、关键词搜索、URL 参数（`?cat=com6`）、空结果提示
 - 横向选型对比表（首列吸附、横向滚动）
-- 详情页：规格分组卡片、亮点清单、相关产品、手册下载
+- 详情页：规格分组卡片、亮点清单、相关产品、规格书/手册下载
 - FAQ 手风琴、表单校验 + toast、右侧悬浮联系栏
 - IntersectionObserver 入场动画、`prefers-reduced-motion` 适配
 - 基础 SEO：title / description / keywords / 语义化标签 / 图片 alt

@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    源图智能 ATSU — 站点交互
    ========================================================================== */
 (function () {
@@ -424,7 +424,10 @@
       '<p class="subtitle">' + p.tagline + "</p>" +
       '<ul class="detail-highlights">' + highlights + "</ul>" +
       '<div class="detail-actions"><a class="btn" href="contact.html?model=' + p.id + '">获取报价与样品' + icon("arrow") + "</a>" +
-      '<a class="btn ghost" href="assets/download/yuantu-selection-2026.pdf" target="_blank" rel="noopener">' + icon("download") + " 下载选型手册</a></div>" +
+      (p.datasheet
+        ? '<a class="btn ghost" href="' + p.datasheet + '" target="_blank" rel="noopener">' + icon("download") + " 下载规格书</a>"
+        : '<a class="btn ghost" href="assets/download/yuantu-selection-2026.pdf" target="_blank" rel="noopener">' + icon("download") + " 下载选型手册</a>") +
+      "</div>" +
       '<p class="detail-note">* 以上规格以最新版本产品手册为准，支持按项目定制 I/O、结构与固件。</p></div>';
 
     const specsEl = document.getElementById("specGroups");
