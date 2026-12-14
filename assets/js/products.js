@@ -1253,7 +1253,7 @@ const PRODUCTS = [
     "cat": "box",
     "tagline": "Intel Tiger Lake 小型无风扇 Box PC",
     "desc": "159.6×110.9×46.9mm 铝合金无风扇整机，11 代 i3/i5/i7，4 网口与 2 路 CAN，适合视觉、机器人与边缘网关。",
-    "image": "assets/img/product-c201.webp",
+    "image": "assets/img/product-c201.webp?v=3",
     "badges": [
       "Box PC",
       "4 × LAN",
@@ -1425,7 +1425,7 @@ const PRODUCTS = [
     "cat": "box",
     "tagline": "Intel Alder Lake-N 小型无风扇 Box PC",
     "desc": "172×150×60mm 铝合金无风扇整机，X7425E / N97 / X7211E，2~5 网口与 6 路串口，IO 模块可定制。",
-    "image": "assets/img/product-c202.webp",
+    "image": "assets/img/product-c202.webp?v=2",
     "badges": [
       "Box PC",
       "2~5 × LAN",
@@ -1601,7 +1601,7 @@ const PRODUCTS = [
     "cat": "box",
     "tagline": "Intel Elkhart Lake 小型无风扇 Box PC",
     "desc": "159.6×110.9×46.9mm 铝合金无风扇整机，J6412 四核，4 网口与 2 路 CAN，适合视觉、机器人与边缘采集。",
-    "image": "assets/img/product-c206.webp",
+    "image": "assets/img/product-c206.webp?v=2",
     "badges": [
       "Box PC",
       "4 × LAN",
