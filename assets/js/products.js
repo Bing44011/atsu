@@ -84,7 +84,7 @@ const PRODUCTS = [
         icon: "network",
         rows: [
           ["LAN", "1 × Intel I210-AT GbE（可选）"],
-          ["Audio", "High-Definition Audio Interface"]
+          ["Audio", "HDA"]
         ]
       },
       {
@@ -137,6 +137,14 @@ const PRODUCTS = [
         ]
       },
       {
+        group: "LPC / 音频",
+        icon: "power",
+        rows: [
+          ["LPC", "FAN / WDT"],
+          ["Audio", "HDA"]
+        ]
+      },
+      {
         group: "内存",
         icon: "chip",
         rows: [
@@ -157,7 +165,7 @@ const PRODUCTS = [
         group: "扩展与 I/O",
         icon: "expand",
         rows: [
-          ["PCIe（A/B）", "x8×1 / x4×2 / x2×4 / x1×6（带 LAN/DP+VGA）"],
+          ["PCIe（A/B）", "x8×1 / x4×2 / x2×4 / x1×6（带 LAN/DP+VGA）；x1×6（不带 LAN/DP+VGA）"],
           ["PCIe（C/D）", "x16×1 / x8×2"],
           ["USB", "8 × USB 2.0 + 4 × USB 3.0"],
           ["SATA", "4 × SATA 3.0"],
@@ -166,11 +174,10 @@ const PRODUCTS = [
         ]
       },
       {
-        group: "网络与音频",
+        group: "网络",
         icon: "network",
         rows: [
-          ["LAN", "1 × Intel I210-AT GbE"],
-          ["Audio", "High-Definition Audio Interface"]
+          ["LAN", "1 × Intel I210-AT GbE"]
         ]
       },
       {
@@ -512,7 +519,7 @@ const PRODUCTS = [
         icon: "network",
         rows: [
           ["LAN", "1 × 1000M / 100M / 10M 网口（I219LM）"],
-          ["Audio", "High-Definition Audio Interface"]
+          ["Audio", "HDA"]
         ]
       },
       {
