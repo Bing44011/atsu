@@ -15,6 +15,7 @@ const CATEGORIES = [
 const PRODUCTS = [
   {
     id: "s201",
+    datasheet: "assets/download/ATSU-S201-datasheet.pdf",
     name: "ATSU-S201",
     cat: "com6",
     tagline: "Intel Alder Lake-P / Raptor Lake-P 高性能核心模块",
@@ -197,6 +198,7 @@ const PRODUCTS = [
   },
   {
     id: "s203",
+    datasheet: "assets/download/ATSU-S203-datasheet.pdf",
     name: "ATSU-S203",
     cat: "com6",
     tagline: "Intel Alder Lake-N / Amston Lake 高集成核心模块",
@@ -637,6 +639,7 @@ const PRODUCTS = [
   },
   {
     id: "s103",
+    datasheet: "assets/download/ATSU-S103-datasheet.pdf",
     name: "ATSU-S103",
     cat: "com10",
     tagline: "Intel Skylake-U 成熟平台核心模块",
