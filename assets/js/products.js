@@ -1253,7 +1253,7 @@ const PRODUCTS = [
     "cat": "box",
     "tagline": "Intel Tiger Lake 小型无风扇 Box PC",
     "desc": "159.6×110.9×46.9mm 铝合金无风扇整机，11 代 i3/i5/i7，4 网口与 2 路 CAN，适合视觉、机器人与边缘网关。",
-    "image": "assets/img/product-c201.webp?v=6",
+    "image": "assets/img/product-c201.webp?v=8",
     "badges": [
       "Box PC",
       "4 × LAN",
