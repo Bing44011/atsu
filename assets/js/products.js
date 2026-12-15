@@ -901,7 +901,7 @@ const PRODUCTS = [
     "cat": "sbc",
     "tagline": "Intel N97 3.5 英寸嵌入式单板",
     "desc": "146×102mm 3.5 英寸单板，N97 + DDR4，5 网口与 6 路串口，适合零售、网关与多网口边缘设备。",
-    "image": "assets/img/product-b202.webp?v=2",
+    "image": "assets/img/product-b202.webp?v=3",
     "badges": [
       "3.5\"",
       "146 × 102 mm",
