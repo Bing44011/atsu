@@ -1428,7 +1428,7 @@ const PRODUCTS = [
     "cat": "box",
     "tagline": "Intel Alder Lake-N 小型无风扇 Box PC",
     "desc": "172×150×60mm 铝合金无风扇整机，X7425E / N97 / X7211E，2~5 网口与 6 路串口，IO 模块可定制。",
-    "image": "assets/img/product-c202.webp?v=6",
+    "image": "assets/img/product-c202.webp?v=7",
     "badges": [
       "Box PC",
       "2~5 × LAN",
