@@ -2086,3 +2086,26 @@ table.compare-table { border-collapse: collapse; width: 100%; min-width: 1080px;
   .menu-toggle { margin-left: 0; }
   .search-form { width: 260px; }
 }
+
+/* ---------- product image zoom ---------- */
+.detail-visual { overflow: hidden; cursor: zoom-in; }
+.detail-visual img { transition: transform 0.18s var(--ease); will-change: transform; }
+.img-lightbox {
+  position: fixed; inset: 0; z-index: 300;
+  background: rgba(4, 12, 24, 0.94);
+  display: none; align-items: center; justify-content: center;
+  padding: 4vh 4vw;
+}
+.img-lightbox.show { display: flex; }
+.img-lightbox img {
+  max-width: 92vw; max-height: 92vh; border-radius: 10px;
+  background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.img-lightbox .lb-close {
+  position: absolute; top: 18px; right: 22px;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12); color: #fff;
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+body.lb-open { overflow: hidden; }

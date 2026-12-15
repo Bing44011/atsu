@@ -1080,7 +1080,7 @@ const PRODUCTS = [
     "cat": "board",
     "tagline": "海光 34XX 系列 Micro ATX 国产化主板",
     "desc": "240×240mm Micro ATX 主板，海光 3450E / 3490，4 通道 DDR5 与 4 网口，面向网安、视觉与边缘服务器。",
-    "image": "assets/img/product-b501.webp?v=2",
+    "image": "assets/img/product-b501.webp?v=3",
     "badges": [
       "Micro ATX",
       "240 × 240 mm",

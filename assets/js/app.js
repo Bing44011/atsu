@@ -450,7 +450,7 @@
     }).join("");
 
     detail.innerHTML =
-      '<div class="detail-visual reveal"><img src="' + p.image + '" alt="' + p.name + '"><span class="size">' + p.size + "</span></div>" +
+      '<div class="detail-visual reveal"><img id="detailImage" src="' + p.image + '" alt="' + p.name + '"><span class="size">' + p.size + "</span></div>" +
       '<div class="detail-info reveal" data-delay="1"><div class="cat">' + p.form + "</div><h1>" + p.name + "</h1>" +
       '<p class="subtitle">' + p.tagline + "</p>" +
       '<ul class="detail-highlights">' + highlights + "</ul>" +
@@ -460,6 +460,46 @@
         : '<a class="btn ghost" href="assets/download/yuantu-selection-2026.pdf" target="_blank" rel="noopener">' + icon("download") + " 下载选型手册</a>") +
       "</div>" +
       '<p class="detail-note">* 以上规格以最新版本产品手册为准，支持按项目定制 I/O、结构与固件。</p></div>';
+
+    /* detail image zoom + lightbox */
+    const dv = detail.querySelector(".detail-visual");
+    const dimg = document.getElementById("detailImage");
+    if (dv && dimg) {
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        dv.addEventListener("mousemove", function (e) {
+          const r = dv.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 100;
+          const y = ((e.clientY - r.top) / r.height) * 100;
+          dimg.style.transformOrigin = x + "% " + y + "%";
+          dimg.style.transform = "scale(1.85)";
+        });
+        dv.addEventListener("mouseleave", function () { dimg.style.transform = ""; });
+      }
+      let lb = document.getElementById("imgLightbox");
+      if (!lb) {
+        lb = document.createElement("div");
+        lb.id = "imgLightbox";
+        lb.className = "img-lightbox";
+        lb.innerHTML = '<button class="lb-close" type="button" aria-label="关闭">×</button><img alt="">';
+        document.body.appendChild(lb);
+        lb.addEventListener("click", function (e) {
+          if (e.target === lb || e.target.classList.contains("lb-close")) {
+            lb.classList.remove("show");
+            document.body.classList.remove("lb-open");
+          }
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") { lb.classList.remove("show"); document.body.classList.remove("lb-open"); }
+        });
+      }
+      dv.addEventListener("click", function () {
+        const img = lb.querySelector("img");
+        img.src = p.image;
+        img.alt = p.name;
+        lb.classList.add("show");
+        document.body.classList.add("lb-open");
+      });
+    }
 
     const specsEl = document.getElementById("specGroups");
     specsEl.innerHTML = p.specs.map(function (g) {
