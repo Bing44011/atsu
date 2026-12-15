@@ -1273,7 +1273,7 @@ const PRODUCTS = [
       "11 代 Tiger Lake i3-1115G4 / i5-1135G7 / i7-1165G7，28W",
       "1 × DDR4 2666/3200 SO-DIMM，最高 32GB",
       "4 × Intel I210 GbE，支持网络唤醒",
-      "2~4 × RS232/422/485 + 2 × CANBUS 2.0",
+      "2 × RS232/422/485 + 2 × CANBUS 2.0",
       "HDMI + DP 双独立 4K 显示",
       "12–24V 输入，铝合金机身，壁挂 / 导轨安装"
     ],
@@ -1342,7 +1342,7 @@ const PRODUCTS = [
           ],
           [
             "串口",
-            "2~4 × RS232/422/485"
+            "2 × RS232/422/485"
           ],
           [
             "CAN",
@@ -1428,7 +1428,7 @@ const PRODUCTS = [
     "cat": "box",
     "tagline": "Intel Alder Lake-N 小型无风扇 Box PC",
     "desc": "172×150×60mm 铝合金无风扇整机，X7425E / N97 / X7211E，2~5 网口与 6 路串口，IO 模块可定制。",
-    "image": "assets/img/product-c202.webp?v=5",
+    "image": "assets/img/product-c202.webp?v=6",
     "badges": [
       "Box PC",
       "2~5 × LAN",
@@ -1619,9 +1619,9 @@ const PRODUCTS = [
     "isNew": true,
     "highlights": [
       "Intel Celeron J6412 四核 2.0–2.6GHz",
-      "1 × DDR4 2666/3200 SO-DIMM，最高 16GB",
+      "1 × DDR4 3200 SO-DIMM，最高 32GB",
       "4 × Intel I210 GbE，支持网络唤醒",
-      "2~4 × RS232/422/485 + 2 × CANBUS 2.0",
+      "2 × RS232/422/485 + 2 × CANBUS 2.0",
       "HDMI + DP 双独立 4K 显示",
       "12–24V 输入，铝合金机身，壁挂 / 导轨安装"
     ],
@@ -1654,7 +1654,7 @@ const PRODUCTS = [
         "rows": [
           [
             "内存",
-            "1 × DDR4 2666/3200 SO-DIMM，最高 16GB"
+            "1 × DDR4 3200 SO-DIMM，最高 32GB"
           ],
           [
             "M.2",
@@ -1690,7 +1690,7 @@ const PRODUCTS = [
           ],
           [
             "串口",
-            "2~4 × RS232/422/485"
+            "2 × RS232/422/485"
           ],
           [
             "CAN",
