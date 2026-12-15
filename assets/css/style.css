@@ -2109,3 +2109,11 @@ table.compare-table { border-collapse: collapse; width: 100%; min-width: 1080px;
   font-size: 26px; line-height: 1; cursor: pointer;
 }
 body.lb-open { overflow: hidden; }
+
+/* ---------- news article ---------- */
+.news-article p { font-size: 16px; line-height: 1.9; color: var(--ink); margin-bottom: 20px; }
+.news-figure { margin: 28px 0; }
+.news-figure img { width: 100%; display: block; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.news-figure figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+.news-figure.small { max-width: 320px; }
+.news-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }

@@ -12,4 +12,5 @@
   <url><loc>https://atsu.cc/about.html</loc><priority>0.6</priority></url>
   <url><loc>https://atsu.cc/news.html</loc><priority>0.5</priority></url>
   <url><loc>https://atsu.cc/contact.html</loc><priority>0.6</priority></url>
+  <url><loc>https://atsu.cc/news-haic.html</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
