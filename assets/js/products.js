@@ -644,7 +644,7 @@ const PRODUCTS = [
     cat: "com10",
     tagline: "Intel Skylake-U 成熟平台核心模块",
     desc: "面向长期供货与存量平台升级，兼容 Win7 系统，适合医疗、金融与工业终端。",
-    image: "assets/img/product-s103.webp?v=3",
+    image: "assets/img/product-s103.webp?v=4",
     badges: ["Type 10 Mini", "84 × 55 mm", "Win7"],
     form: "COM Express Mini Type 10",
     size: "84 × 55 mm",
