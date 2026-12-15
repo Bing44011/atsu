@@ -726,7 +726,7 @@ const PRODUCTS = [
     "cat": "sbc",
     "tagline": "Intel X7425E 3.5 英寸嵌入式单板",
     "desc": "146×102mm 3.5 英寸单板，X7425E + DDR5，双网口与 6 路串口，适合自助终端、视觉与边缘控制。",
-    "image": "assets/img/product-b201.webp?v=2",
+    "image": "assets/img/product-b201.webp?v=3",
     "badges": [
       "3.5\"",
       "146 × 102 mm",
