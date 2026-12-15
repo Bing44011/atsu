@@ -2038,3 +2038,51 @@ table.compare-table { border-collapse: collapse; width: 100%; min-width: 1080px;
   .case .metrics-row { gap: 16px; }
   .cf-body { padding: 28px 22px; }
 }
+/* ---------- header search ---------- */
+.site-header .container { max-width: 1440px; gap: 24px; }
+.header-search { position: relative; display: flex; align-items: center; flex: none; }
+.search-toggle {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid rgba(19, 45, 80, 0.16);
+  background: #fff; color: var(--ink);
+  display: grid; place-items: center; cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+.search-toggle:hover { border-color: var(--blue-600); color: var(--blue-600); }
+.search-toggle svg { width: 18px; height: 18px; }
+.search-form {
+  position: absolute; right: 0; top: calc(100% + 12px);
+  width: 280px; display: flex; align-items: center; gap: 6px;
+  padding: 8px; background: #fff; border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: 0 14px 34px rgba(10, 40, 90, 0.14);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+.header-search.open .search-form { opacity: 1; visibility: visible; pointer-events: auto; }
+.search-form input {
+  width: 100%; height: 38px; border: 1px solid var(--line);
+  border-radius: 8px; padding: 0 12px;
+  font: inherit; font-size: 14px; color: var(--ink); background: #fff; outline: none;
+}
+.search-form input:focus { border-color: var(--blue-600); }
+.search-form button {
+  width: 38px; height: 38px; flex: none; border: 0; border-radius: 8px;
+  background: transparent; color: var(--muted);
+  display: grid; place-items: center; cursor: pointer;
+}
+.search-form button:hover { color: var(--blue-600); }
+.search-form button svg { width: 17px; height: 17px; }
+.site-header.on-transparent .search-toggle {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+@media (max-width: 1180px) {
+  .site-header .container { gap: 12px; }
+  .nav > li > a { padding: 12px 8px; }
+}
+@media (max-width: 1024px) {
+  .header-search { margin-left: auto; }
+  .menu-toggle { margin-left: 0; }
+  .search-form { width: 260px; }
+}

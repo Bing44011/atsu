@@ -98,6 +98,12 @@
       '<span class="name">源图智能<small>YUANTU INTELLIGENT</small></span>' +
       "</a>" +
       '<ul class="nav">' + nav + "</ul>" +
+      '<div class="header-search" id="headerSearch">' +
+      '<button class="search-toggle" type="button" aria-label="搜索产品" aria-expanded="false">' + icon("search") + "</button>" +
+      '<form class="search-form" action="products.html" method="get">' +
+      '<input type="search" name="q" placeholder="搜索型号 / 关键词" aria-label="搜索产品" autocomplete="off">' +
+      '<button type="submit" aria-label="提交搜索">' + icon("search") + "</button>" +
+      "</form></div>" +
       '<div class="header-cta"><a class="btn small" href="contact.html">获取选型支持' + icon("arrow") + "</a></div>" +
       '<button class="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false"><i></i><i></i><i></i></button>' +
       "</div></header>" +
@@ -202,6 +208,30 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") document.body.classList.remove("nav-open");
   });
+
+  /* header search */
+  const hs = document.getElementById("headerSearch");
+  if (hs) {
+    const hsToggle = hs.querySelector(".search-toggle");
+    const hsInput = hs.querySelector("input");
+    hsToggle.addEventListener("click", function () {
+      const open = hs.classList.toggle("open");
+      hsToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) hsInput.focus();
+    });
+    document.addEventListener("click", function (e) {
+      if (hs.classList.contains("open") && !hs.contains(e.target)) {
+        hs.classList.remove("open");
+        hsToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        hs.classList.remove("open");
+        hsToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
 
   /* ---------------- reveal ---------------- */
   const io = "IntersectionObserver" in window
@@ -318,7 +348,7 @@
     const searchEl = document.getElementById("catalogSearch");
     const countEl = document.getElementById("catalogCount");
     const params = new URLSearchParams(location.search);
-    let state = { cat: params.get("cat") || "all", q: "" };
+    let state = { cat: params.get("cat") || "all", q: params.get("q") || "" };
 
     const tabs = [{ id: "all", name: "全部产品" }].concat(CATEGORIES.map(function (c) {
       return { id: c.id, name: c.short };
@@ -366,6 +396,7 @@
       render();
     });
     let t;
+    if (state.q) searchEl.value = state.q;
     searchEl.addEventListener("input", function () {
       clearTimeout(t);
       const v = searchEl.value;
