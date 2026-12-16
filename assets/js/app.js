@@ -302,7 +302,7 @@
   /* ---------------- home flagship ---------------- */
   const flagshipEl = document.getElementById("flagship");
   if (flagshipEl) {
-    const picks = ["s201", "s301", "s101"].map(productById).filter(Boolean);
+    const picks = ["s301", "s203", "s101"].map(productById).filter(Boolean);
     const tabs = picks.map(function (p, i) {
       return '<button class="f-tab' + (i === 0 ? " active" : "") + '" data-idx="' + i + '">' +
         '<span class="name">' + p.name + " <i>" + (p.cat === "com6" ? "TYPE 6" : "TYPE 10") + "</i></span>" +
@@ -433,7 +433,7 @@
   /* ---------------- product detail ---------------- */
   const detail = document.getElementById("productDetail");
   if (detail) {
-    const id = new URLSearchParams(location.search).get("id") || "s201";
+    const id = new URLSearchParams(location.search).get("id") || "s301";
     const p = productById(id) || PRODUCTS[0];
     document.title = p.name + " " + p.tagline + " — 源图智能 ATSU";
     const canonical = document.querySelector('link[rel="canonical"]');

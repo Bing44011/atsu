@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    源图智能 ATSU — 工业计算平台
    Design system + layout
    ========================================================================== */
@@ -319,6 +319,13 @@ button { font-family: inherit; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
+}
+.mega::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  top: -16px;
+  height: 16px;
 }
 .nav > li:hover .mega,
 .nav > li:focus-within .mega {
