@@ -1091,7 +1091,7 @@ const PRODUCTS = [
     "cpuShort": "海光 3450E / 3490",
     "memShort": "4 × DDR5 / 128GB",
     "tempShort": "0 ~ 60℃",
-    "datasheet": "assets/download/ATSU-B501-datasheet.pdf",
+    "datasheet": "assets/download/ATSU-B501-datasheet.pdf?v=2",
     "featured": true,
     "highlights": [
       "海光 3450E（8 核）/ 3490（16 核），TDP 75W / 135W",
