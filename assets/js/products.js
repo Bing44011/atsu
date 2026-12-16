@@ -14,6 +14,96 @@ const CATEGORIES = [
 
 const PRODUCTS = [
   {
+    id: "s202",
+    datasheet: "assets/download/ATSU-S202-datasheet.pdf",
+    name: "ATSU-S202",
+    cat: "com6",
+    tagline: "Intel Alder Lake-P / Raptor Lake-P 高性能核心模块",
+    desc: "面向视觉检测、边缘 AI 与多屏控制的高性能 COM Express Compact 模块，兼顾算力、接口密度与长期供货。",
+    image: "assets/img/product-s202.webp?v=2",
+    badges: ["Type 6", "95 × 95 mm", "28W"],
+    form: "COM Express Compact Type 6",
+    size: "95 × 95 mm",
+    cpuShort: "Intel Core i5-1340P",
+    memShort: "2 × DDR5 / 64GB",
+    tempShort: "0 ~ 60℃",
+    featured: true,
+    isNew: true,
+    highlights: [
+      "第 13 代 Intel Core i5-1340P，4P+8E 共 16 线程",
+      "2 × DDR5 SO-DIMM 5200MT/s，最高支持 64GB",
+      "3 路 DDI（HDMI/DP）+ LVDS/eDP，最多三显",
+      "2 × PCIe Gen4 x4 + 6 × PCIe Gen3 x1 扩展",
+      "4 × USB 3.1、8 × USB 2.0、2 × SATA 3.0",
+      "标准 95 × 95mm Compact 尺寸，-40~80℃ 存储"
+    ],
+    specs: [
+      {
+        group: "处理器系统",
+        icon: "cpu",
+        rows: [
+          ["CPU Type", "Intel Core i5-1340P"],
+          ["性能核最大睿频", "4.6GHz"],
+          ["能效核最大睿频", "3.4GHz"],
+          ["Core / Thread", "4P + 8E / 16T"],
+          ["Graphic", "Intel Iris Xe Graphics eligible"],
+          ["CPU TDP", "28W"]
+        ]
+      },
+      {
+        group: "内存",
+        icon: "chip",
+        rows: [
+          ["插槽", "2 × DDR5 SO-DIMM"],
+          ["速率", "5200MT/s"],
+          ["最大容量", "64GB"],
+          ["ECC", "Non-ECC"]
+        ]
+      },
+      {
+        group: "显示",
+        icon: "monitor",
+        rows: [
+          ["DDI", "3 × DDI（HDMI / DP）4096 × 2160 @60Hz"],
+          ["LCD", "LVDS 18/24bit（eDP 可选）"],
+          ["显示数量", "最多 3 路同时显示"]
+        ]
+      },
+      {
+        group: "扩展与 I/O",
+        icon: "expand",
+        rows: [
+          ["PCIe", "2 × PCIe Gen4 x4；6 × PCIe Gen3 x1（1 路与 I210 复用）"],
+          ["USB", "4 × USB 3.1，8 × USB 2.0"],
+          ["SATA", "2 × SATA 3.0"],
+          ["串口", "2 × 2-Wire UART"],
+          ["CAN", "1 × CAN 2.0（可选，与 1 路 UART 复用）"],
+          ["GPIO", "8-bit"]
+        ]
+      },
+      {
+        group: "网络与音频",
+        icon: "network",
+        rows: [
+          ["LAN", "1 × Intel I210-AT GbE（可选）"],
+          ["Audio", "HDA"]
+        ]
+      },
+      {
+        group: "电源与环境",
+        icon: "power",
+        rows: [
+          ["电源", "AT/ATX 上电，VIN 12–20V，VSB 4.75–5.25V"],
+          ["工作温度", "0 ~ 60℃"],
+          ["存储温度", "-40 ~ 80℃"],
+          ["操作系统", "WIN10 / WIN11 / Linux"],
+          ["BIOS", "AMI UEFI 256Mbit"],
+          ["尺寸", "95 × 95 mm"]
+        ]
+      }
+    ]
+  },
+  {
     id: "s301",
     name: "ATSU-S301",
     cat: "com6",
